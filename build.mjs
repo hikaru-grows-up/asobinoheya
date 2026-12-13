@@ -1,0 +1,100 @@
+// 静的サイトの生成スクリプト。
+// src/pages のページを src/templates/layout.html に流し込み、dist/ に書き出す。
+// 依存パッケージなし(Node.js だけで動く)。
+
+import { readFile, writeFile, mkdir, cp, readdir, rm } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = path.dirname(fileURLToPath(import.meta.url));
+const srcDir = path.join(root, 'src');
+const pagesDir = path.join(srcDir, 'pages');
+const distDir = path.join(root, 'dist');
+
+const site = JSON.parse(await readFile(path.join(root, 'data', 'site.json'), 'utf8'));
+const allGames = JSON.parse(await readFile(path.join(root, 'data', 'games.json'), 'utf8'));
+const games = allGames.filter((g) => g.published);
+const layout = await readFile(path.join(srcDir, 'templates', 'layout.html'), 'utf8');
+
+const esc = (s) =>
+  String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+// ページ先頭の --- で囲まれた部分(title, description)を読む
+function parsePage(raw) {
+  const m = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/);
+  if (!m) return { meta: {}, body: raw };
+  const meta = {};
+  for (const line of m[1].split(/\r?\n/)) {
+    const i = line.indexOf(':');
+    if (i > 0) meta[line.slice(0, i).trim()] = line.slice(i + 1).trim();
+  }
+  return { meta, body: m[2] };
+}
+
+function renderGameList() {
+  if (games.length === 0) {
+    return '<p class="empty">ゲームは準備中です。もうしばらくお待ちください。</p>';
+  }
+  const items = games
+    .map(
+      (g) =>
+        `<li><a href="${esc(g.url)}"><strong>${esc(g.name)}</strong><span>${esc(g.description)}</span></a></li>`
+    )
+    .join('\n');
+  return `<ul class="game-list">\n${items}\n</ul>`;
+}
+
+function fill(template, vars) {
+  return template.replace(/\{\{(\w+)\}\}/g, (_, key) => (key in vars ? vars[key] : ''));
+}
+
+async function* walk(dir) {
+  for (const entry of await readdir(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) yield* walk(full);
+    else yield full;
+  }
+}
+
+// 出力先を空にして作り直す
+await rm(distDir, { recursive: true, force: true });
+await mkdir(distDir, { recursive: true });
+
+// 共通ファイル(CSS・画像など)をそのままコピー
+await cp(path.join(srcDir, 'assets'), path.join(distDir, 'assets'), { recursive: true });
+
+// ページを生成(html 以外のファイルはそのままコピー)
+let pageCount = 0;
+for await (const file of walk(pagesDir)) {
+  const rel = path.relative(pagesDir, file);
+  const out = path.join(distDir, rel);
+  await mkdir(path.dirname(out), { recursive: true });
+
+  if (path.extname(file) !== '.html') {
+    await cp(file, out);
+    continue;
+  }
+
+  const { meta, body } = parsePage(await readFile(file, 'utf8'));
+  const urlPath = '/' + rel.split(path.sep).join('/').replace(/index\.html$/, '');
+  const pageTitle = meta.title ? `${meta.title} | ${site.name}` : `${site.name} - ${site.tagline}`;
+
+  const content = fill(body, { games: renderGameList(), siteName: esc(site.name) });
+  const html = fill(layout, {
+    title: esc(pageTitle),
+    description: esc(meta.description || site.description),
+    canonical: esc(site.url + urlPath),
+    siteName: esc(site.name),
+    year: String(new Date().getFullYear()),
+    content,
+  });
+  await writeFile(out, html, 'utf8');
+  pageCount++;
+}
+
+// 独自ドメインの設定ファイル(GitHub Pages 用)
+if (site.customDomain) {
+  await writeFile(path.join(distDir, 'CNAME'), site.customDomain + '\n', 'utf8');
+}
+
+console.log(`ビルド完了: ${pageCount} ページ, 公開ゲーム ${games.length} 本 → dist/`);

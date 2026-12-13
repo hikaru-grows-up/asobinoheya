@@ -1,0 +1,9 @@
+[
+  {
+    "id": "sudoku",
+    "name": "数独",
+    "url": "/games/sudoku/",
+    "description": "定番の数字パズル。やさしい〜むずかしいまで。",
+    "published": false
+  }
+]
