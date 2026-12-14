@@ -7,5 +7,14 @@
     "emoji": "🔢",
     "tags": ["無料", "登録不要", "スマホ対応"],
     "published": true
+  },
+  {
+    "id": "solitaire",
+    "name": "ソリティア",
+    "url": "/games/solitaire/",
+    "description": "定番のトランプ1人遊び(クロンダイク)。タップで自動移動、ヒントや1つ戻すも使えます。",
+    "emoji": "🃏",
+    "tags": ["無料", "登録不要", "スマホ対応"],
+    "published": true
   }
 ]

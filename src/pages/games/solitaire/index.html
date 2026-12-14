@@ -1,0 +1,66 @@
+---
+title: ソリティア(クロンダイク)を無料でオンラインで遊ぶ
+description: 登録不要・無料で遊べるソリティア(クロンダイク)。1枚めくり・3枚めくりを選べます。タップで自動移動、ヒントや1つ戻す機能つき。スマホでもパソコンでも遊べます。
+---
+    <link rel="stylesheet" href="/assets/css/cardgame.css">
+
+    <nav class="crumbs" aria-label="現在の場所"><a href="/">トップ</a><span>›</span><span>ソリティア</span></nav>
+    <h1 class="page-title">ソリティア</h1>
+    <p class="lead">定番のトランプ1人遊び(クロンダイク)。登録なし・無料で、途中から続きも遊べます。</p>
+
+    <div class="gm-wrap">
+      <div class="gm-top">
+        <div class="gm-stats">
+          <div class="stat"><span class="k">手数</span><span class="v" id="st-moves">0</span></div>
+          <div class="stat"><span class="k">時間</span><span class="v" id="st-time">00:00</span></div>
+        </div>
+        <div class="gm-seg" role="group" aria-label="山札のめくり方">
+          <button type="button" data-draw="1">1枚めくり</button>
+          <button type="button" data-draw="3">3枚めくり</button>
+        </div>
+      </div>
+
+      <div class="cardtable" id="table">
+        <div class="ct-row" id="row-top"></div>
+        <div class="ct-row" id="row-tab"></div>
+      </div>
+
+      <div class="gm-actions">
+        <button type="button" id="btn-new">新しいゲーム</button>
+        <button type="button" id="btn-undo">1つ戻す</button>
+        <button type="button" id="btn-hint">ヒント</button>
+      </div>
+
+      <div class="gm-message" id="msg" hidden></div>
+    </div>
+
+    <noscript><p class="empty">このゲームを遊ぶには、JavaScriptを有効にしてください。</p></noscript>
+    <script type="module" src="/games/solitaire/game.js"></script>
+
+    <section class="howto">
+      <h2>ソリティア(クロンダイク)の遊び方</h2>
+      <p>52枚のトランプを、右上の4つの「組札」に、エース(A)から順にキング(K)まで、同じマークで積み上げたらクリアです。</p>
+
+      <h3>基本のルール</h3>
+      <ul>
+        <li>下の7つの列(場札)では、<strong>赤と黒を交互に、数字を1つずつ小さくして</strong>重ねられます(たとえば、黒の7の上に、赤の6)。</li>
+        <li>空いた列には、<strong>キング(K)</strong>だけを置けます。</li>
+        <li>裏向きのカードは、その上のカードをどかすと、自動でめくれます。</li>
+        <li>左上の山札を押すと、カードがめくれて、隣の捨て札に出てきます。山札がなくなったら、もう一度押すと、捨て札が山札に戻ります。</li>
+      </ul>
+
+      <h3>操作のしかた</h3>
+      <ul>
+        <li><strong>カードを押す(タップ)</strong>と、動かせる場所に自動で動きます。組札に積めるときは、組札が優先です。</li>
+        <li>カードを<strong>つかんで動かす(ドラッグ)</strong>こともできます。重なった列は、途中のカードをつかむと、そこから下を全部持ち上げられます。</li>
+        <li><strong>ヒント</strong>を押すと、次に動かせる手が光ります。<strong>1つ戻す</strong>で、何回でも取り消せます。</li>
+        <li>全部のカードが表向きになると、残りは自動で組札に積まれます。</li>
+      </ul>
+
+      <h3>1枚めくりと3枚めくり</h3>
+      <p>「1枚めくり」は、山札を1枚ずつめくる、やさしい遊び方です。「3枚めくり」は、3枚ずつめくり、いちばん上の1枚だけを使えるので、むずかしくなります。</p>
+
+      <h3>よくある質問</h3>
+      <p><strong>途中でやめたら、どうなりますか?</strong><br>ご利用のブラウザの中に、進み具合が自動で保存されます。同じ端末とブラウザで開けば、続きから遊べます。</p>
+      <p><strong>必ずクリアできますか?</strong><br>配られ方によっては、クリアできないこともあります。そのときは「新しいゲーム」で、配り直してください。</p>
+    </section>

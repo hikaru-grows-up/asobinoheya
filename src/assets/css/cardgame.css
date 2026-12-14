@@ -1,0 +1,205 @@
+/* トランプ系ゲーム(ソリティア・スパイダー)と、ゲームページ共通の部品 */
+
+.crumbs { margin: 22px 0 4px; color: var(--ink-soft); font-size: 0.9rem; }
+.crumbs a { color: var(--ink-soft); }
+.crumbs span { margin: 0 6px; }
+.page-title { margin: 0 0 6px; font-size: clamp(1.6rem, 4vw, 2.2rem); line-height: 1.3; }
+
+.gm-wrap { max-width: 860px; margin: 0 auto; }
+
+.gm-top { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.gm-stats { display: flex; gap: 8px; }
+.stat {
+  min-width: 80px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  text-align: center;
+  line-height: 1.3;
+}
+.stat .k { display: block; color: var(--ink-soft); font-size: 0.78rem; }
+.stat .v { display: block; font-size: 1.15rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+.gm-seg { display: inline-grid; grid-auto-flow: column; gap: 4px; padding: 4px; border-radius: 999px; background: #ebe2d0; }
+.gm-seg button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-soft);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.gm-seg button.active { background: var(--surface); color: var(--brand-dark); box-shadow: var(--shadow); }
+
+.gm-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 8px; margin-top: 12px; }
+.gm-actions button {
+  min-height: 52px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.gm-actions button:hover:not(:disabled) { border-color: var(--brand); }
+.gm-actions button.on { border-color: var(--brand); background: var(--brand-soft); color: var(--brand-dark); }
+.gm-actions button:disabled { opacity: 0.4; cursor: default; }
+
+.gm-message {
+  margin-top: 14px;
+  padding: 18px;
+  border: 2px solid var(--brand);
+  border-radius: var(--radius);
+  background: var(--brand-soft);
+  text-align: center;
+}
+.gm-message button {
+  min-height: 52px;
+  margin-top: 10px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--brand);
+  color: #fff;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* ---------- 遊び方の説明 ---------- */
+.howto {
+  max-width: 760px;
+  margin: 56px auto 0;
+  padding: 30px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.howto h2 { margin: 0 0 12px; font-size: 1.4rem; }
+.howto h3 { margin: 28px 0 8px; padding-left: 10px; border-left: 5px solid var(--brand); font-size: 1.1rem; }
+.howto p, .howto li { color: #3f3a33; }
+.howto ul { padding-left: 1.3em; }
+
+/* ---------- テーブル(緑のマット) ---------- */
+.cardtable {
+  --cw: 60px;
+  --ch: 85px;
+  --gap: 6px;
+  --cols: 7;
+  position: relative;
+  padding: 10px;
+  border-radius: 18px;
+  background: radial-gradient(circle at 50% 25%, #2b8259 0%, #1b5f44 100%);
+  box-shadow: var(--shadow), inset 0 0 0 3px rgba(255, 255, 255, 0.08);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.ct-row {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), var(--cw));
+  gap: var(--gap);
+  justify-content: center;
+}
+.ct-row + .ct-row { margin-top: calc(var(--gap) * 3); }
+
+.pile { position: relative; width: var(--cw); height: var(--ch); }
+.slot {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed rgba(255, 255, 255, 0.38);
+  border-radius: calc(var(--cw) * 0.12);
+  color: rgba(255, 255, 255, 0.5);
+  font-size: calc(var(--cw) * 0.45);
+  font-weight: 800;
+  pointer-events: none;
+}
+
+.card {
+  position: absolute;
+  width: var(--cw);
+  height: var(--ch);
+  border: 1px solid #9a9a9a;
+  border-radius: calc(var(--cw) * 0.12);
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  color: #222;
+  font-weight: 800;
+  cursor: grab;
+  touch-action: none;
+}
+.card.red { color: #c81e1e; }
+.card .rk {
+  position: absolute;
+  left: calc(var(--cw) * 0.07);
+  top: calc(var(--cw) * 0.03);
+  font-size: calc(var(--cw) * 0.27);
+  line-height: 1.15;
+  white-space: nowrap;
+}
+.card .ct {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--ch) * 0.1);
+  font-size: calc(var(--cw) * 0.55);
+  line-height: 1;
+  text-align: center;
+}
+.card.down {
+  border: 2px solid #fff;
+  background: repeating-linear-gradient(45deg, #2b5fb3 0 6px, #2552a0 6px 12px);
+  cursor: default;
+  touch-action: auto;
+}
+.card.ghost { opacity: 0.25; }
+.card.hint { outline: 4px solid #ffd36b; outline-offset: 1px; z-index: 5; }
+.pile.hint::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border: 4px solid #ffd36b;
+  border-radius: calc(var(--cw) * 0.16);
+  pointer-events: none;
+}
+.card.shake { animation: shake 0.3s; }
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+.badge {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  min-width: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 800;
+  line-height: 1.5;
+  text-align: center;
+  pointer-events: none;
+}
+
+.drag-layer { position: fixed; left: 0; top: 0; width: 0; height: 0; z-index: 1000; pointer-events: none; }
+.drag-layer .card { position: fixed; box-shadow: 0 10px 22px rgba(0, 0, 0, 0.5); opacity: 1; }
+
+@media (max-width: 720px) {
+  .crumbs { display: none; }
+  .page-title { margin: 14px 0 2px; font-size: 1.35rem; }
+  .page-title + .lead { margin-bottom: 10px; font-size: 0.85rem; line-height: 1.5; }
+  .cardtable { padding: 6px; border-radius: 12px; }
+  .howto { padding: 20px; margin-top: 40px; }
+}

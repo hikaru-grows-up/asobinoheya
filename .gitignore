@@ -7,3 +7,7 @@ Thumbs.db
 GitHub復旧/
 *recovery-codes*
 .env
+
+# 引継ぎ資料(ローカルのみ。公開しない)
+引継ぎプロンプト.md
+docs/引継ぎ書.md
