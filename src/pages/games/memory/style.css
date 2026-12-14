@@ -1,0 +1,38 @@
+/* 神経衰弱専用のデザイン */
+.mm-grid {
+  --cols: 4;
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), 1fr);
+  gap: 10px;
+  max-width: 520px;
+  margin: 0 auto;
+}
+.mm-card {
+  position: relative;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 3px solid #e7a35f;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #f59e0b, #c2410c);
+  color: #fff;
+  font: inherit;
+  font-size: calc(55cqw / var(--cols));
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.2s, background 0.2s;
+}
+.mm-card::before { content: '？'; opacity: 0.85; }
+.mm-card:hover { transform: translateY(-2px); }
+.mm-card.up,
+.mm-card.done { background: #fffdf6; border-color: #e0d2b4; color: inherit; transform: none; cursor: default; }
+.mm-card.up::before,
+.mm-card.done::before { content: attr(data-face); opacity: 1; }
+.mm-card.done { background: #e7f5e6; border-color: #86c98a; }
+.mm-card.miss { background: #fde2e2; border-color: #e58f8f; }
+.mm-card.pop { animation: mmpop 0.35s; }
+@keyframes mmpop { 50% { transform: scale(1.08); } }
+.mm-best { margin: 10px 0 0; text-align: center; color: var(--ink-soft); }
+@media (prefers-reduced-motion: reduce) { .mm-card { transition: none; } .mm-card.pop { animation: none; } }

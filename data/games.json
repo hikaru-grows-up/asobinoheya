@@ -76,5 +76,44 @@
     ],
     "published": true,
     "color": "#dce8f7"
+  },
+  {
+    "id": "memory",
+    "name": "神経衰弱",
+    "url": "/games/memory/",
+    "description": "同じ絵のカードを2枚そろえる定番の記憶ゲーム。3段階の難易度で、ベスト記録も残ります。",
+    "emoji": "🎴",
+    "tags": [
+      "記憶ゲーム",
+      "ベスト記録つき"
+    ],
+    "color": "#fbe3d6",
+    "published": true
+  },
+  {
+    "id": "slide",
+    "name": "15パズル",
+    "url": "/games/slide/",
+    "description": "数字のタイルをすべらせて1から順に並べる定番パズル。3×3・4×4・5×5から選べます。",
+    "emoji": "🧩",
+    "tags": [
+      "数字パズル",
+      "必ず解ける"
+    ],
+    "color": "#e6e0f5",
+    "published": true
+  },
+  {
+    "id": "wordsearch",
+    "name": "ワードサーチ(言葉探し)",
+    "url": "/games/wordsearch/",
+    "description": "ひらがなの表にかくれた言葉を探して、指でなぞります。毎回ちがう問題で、ヒントもあります。",
+    "emoji": "🔍",
+    "tags": [
+      "言葉あそび",
+      "毎回ちがう問題"
+    ],
+    "color": "#dff1ec",
+    "published": true
   }
 ]

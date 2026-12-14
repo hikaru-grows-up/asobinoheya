@@ -1,0 +1,65 @@
+---
+title: 15パズル(スライドパズル)を無料でオンラインで遊ぶ
+description: 登録不要・無料で遊べる15パズル。数字のタイルをすべらせて、1から順に並べるパズルです。3×3・4×4・5×5の3段階、必ず解ける問題。スマホでもパソコンでも遊べます。
+---
+    <link rel="stylesheet" href="/assets/css/cardgame.css">
+    <link rel="stylesheet" href="/games/slide/style.css">
+
+    <nav class="crumbs" aria-label="現在の場所"><a href="/">トップ</a><span>›</span><span>15パズル</span></nav>
+    <h1 class="page-title">15パズル</h1>
+    <p class="lead">数字のタイルをすべらせて、1から順に並べるパズル。必ず解ける問題だけが出ます。登録なし・無料で、途中から続きも遊べます。</p>
+
+    <div class="gm-wrap" style="max-width: 560px">
+      <div class="gm-top">
+        <div class="gm-stats">
+          <div class="stat"><span class="k">動かした数</span><span class="v" id="st-moves">0</span></div>
+          <div class="stat"><span class="k">時間</span><span class="v" id="st-time">00:00</span></div>
+        </div>
+        <div class="gm-seg" role="group" aria-label="むずかしさ">
+          <button type="button" data-level="easy">3×3</button>
+          <button type="button" data-level="normal">4×4</button>
+          <button type="button" data-level="hard">5×5</button>
+        </div>
+      </div>
+
+      <div id="board" class="sl-board" tabindex="0" aria-label="パズルの盤面。矢印キーでも動かせます"></div>
+
+      <div class="gm-actions four">
+        <button type="button" id="btn-undo">1つ戻す</button>
+        <button type="button" id="btn-restart">最初からやり直す</button>
+        <button type="button" id="btn-goal">完成形を見る</button>
+        <button type="button" id="btn-new">新しい問題</button>
+      </div>
+      <div class="sl-goal" id="goal" hidden></div>
+      <div class="gm-message" id="msg" hidden></div>
+    </div>
+
+    <noscript><p class="empty">このゲームを遊ぶには、JavaScriptを有効にしてください。</p></noscript>
+    <script type="module" src="/games/slide/game.js"></script>
+
+    <section class="howto">
+      <h2>15パズルの遊び方</h2>
+      <p>数字が書かれたタイルを、空いているマスへすべらせて動かし、<strong>左上から右へ、1・2・3…の順</strong>に並べるパズルです。右下のマスが空いたら完成です。</p>
+
+      <h3>基本のルール</h3>
+      <ul>
+        <li>空いているマスと同じ行か列にあるタイルをタップ(クリック)すると、空きマスのほうへすべります。</li>
+        <li>空きマスから遠いタイルをタップすると、間にあるタイルもまとめてすべります。</li>
+        <li>パソコンでは、盤面をクリックしたあと、キーボードの矢印キーでも動かせます(押した向きに、タイルが動きます)。</li>
+        <li>出てくる問題は、完成形から1つずつ動かして作っているので、<strong>必ず解けます</strong>。</li>
+      </ul>
+
+      <h3>むずかしさについて</h3>
+      <p>「3×3」は8枚のタイル(8パズル)で、初心者向けです。「4×4」は15枚で、いちばん有名な形です。「5×5」は24枚で、じっくり考えたい方向けです。</p>
+
+      <h3>コツ</h3>
+      <ul>
+        <li>いきなり全体を考えず、<strong>上の段から順に</strong>そろえましょう。上の段が終わったら、その段は動かさず、残りの部分だけで考えます。</li>
+        <li>最後の2段(または2列)は、左から1列ずつではなく、2枚1組でそろえていくと楽になります。</li>
+        <li>行きづまったら、「1つ戻す」や「最初からやり直す」を使いましょう。「完成形を見る」で、ゴールの形を確認できます。</li>
+      </ul>
+
+      <h3>よくある質問</h3>
+      <p><strong>途中でやめたら、どうなりますか?</strong><br>ご利用のブラウザの中に、進み具合が自動で保存されます。同じ端末とブラウザで開けば、続きから遊べます。</p>
+      <p><strong>「15パズル」の名前の由来は?</strong><br>4×4のマスに15枚のタイルを並べる形が有名なためです。ほかの大きさでも、同じルールで遊べます。</p>
+    </section>

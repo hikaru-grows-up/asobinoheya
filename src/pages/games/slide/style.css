@@ -1,0 +1,63 @@
+/* 15パズル専用のデザイン */
+.sl-board {
+  --n: 4;
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+  max-width: min(520px, max(300px, calc(100vh - 300px)));
+  aspect-ratio: 1;
+  margin: 0 auto;
+  border-radius: 16px;
+  background: #3b3329;
+  box-shadow: var(--shadow, 0 6px 18px rgba(0, 0, 0, 0.12));
+  touch-action: manipulation;
+  outline-offset: 3px;
+}
+.sl-tile {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(100% / var(--n));
+  height: calc(100% / var(--n));
+  padding: 4px;
+  box-sizing: border-box;
+  transition: transform 0.14s ease-out;
+}
+.sl-tile > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  background: #fffdf6;
+  color: #1f2937;
+  font-size: calc(46cqw / var(--n));
+  font-weight: 800;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  box-shadow: 0 2px 0 #c9b88f;
+}
+.sl-tile.ok > span { background: #fde9c4; }
+.sl-tile.blank { visibility: hidden; }
+.sl-goal {
+  display: grid;
+  gap: 2px;
+  width: 180px;
+  margin: 12px auto 0;
+  padding: 4px;
+  border-radius: 8px;
+  background: #3b3329;
+}
+.sl-goal span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  border-radius: 3px;
+  background: #fffdf6;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+@media (prefers-reduced-motion: reduce) { .sl-tile { transition: none; } }

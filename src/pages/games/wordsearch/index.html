@@ -1,0 +1,71 @@
+---
+title: ワードサーチ(言葉探し)を無料でオンラインで遊ぶ
+description: 登録不要・無料で遊べるワードサーチ。ひらがなが並んだ表の中から、かくれた言葉を探して線でなぞります。3段階の難易度、ヒントつき。毎回ちがう問題で、スマホでもパソコンでも遊べます。
+---
+    <link rel="stylesheet" href="/assets/css/cardgame.css">
+    <link rel="stylesheet" href="/games/wordsearch/style.css">
+
+    <nav class="crumbs" aria-label="現在の場所"><a href="/">トップ</a><span>›</span><span>ワードサーチ</span></nav>
+    <h1 class="page-title">ワードサーチ(言葉探し)</h1>
+    <p class="lead">ひらがなが並んだ表の中から、かくれている言葉を探して、指でなぞるパズル。毎回ちがう問題が出ます。登録なし・無料で、途中から続きも遊べます。</p>
+
+    <div class="gm-wrap" style="max-width: 640px">
+      <div class="gm-top">
+        <div class="gm-stats">
+          <div class="stat"><span class="k">見つけた</span><span class="v" id="st-found">0/0</span></div>
+          <div class="stat"><span class="k">時間</span><span class="v" id="st-time">00:00</span></div>
+        </div>
+        <div class="gm-seg" role="group" aria-label="むずかしさ">
+          <button type="button" data-level="easy">かんたん</button>
+          <button type="button" data-level="normal">ふつう</button>
+          <button type="button" data-level="hard">むずかしい</button>
+        </div>
+      </div>
+
+      <div id="grid" class="ws-grid" aria-label="言葉探しの盤面"></div>
+      <p class="ws-help" id="help">言葉の はじめのマスから おわりのマスまで、指でなぞってください。(はじめと おわりを、順にタップしてもOK)</p>
+
+      <h2 class="ws-h">さがす言葉</h2>
+      <ul class="ws-words" id="words"></ul>
+
+      <div class="gm-actions">
+        <button type="button" id="btn-hint">ヒント</button>
+        <button type="button" id="btn-new">新しい問題</button>
+      </div>
+      <div class="gm-message" id="msg" hidden></div>
+    </div>
+
+    <noscript><p class="empty">このゲームを遊ぶには、JavaScriptを有効にしてください。</p></noscript>
+    <script type="module" src="/games/wordsearch/game.js"></script>
+
+    <section class="howto">
+      <h2>ワードサーチ(言葉探し)の遊び方</h2>
+      <p>ひらがなが並んだ表の中に、いくつかの言葉がかくれています。画面の下に書いてある「さがす言葉」を、表の中から見つけて、線でなぞって選びます。全部見つけたらクリアです。</p>
+
+      <h3>基本のルール</h3>
+      <ul>
+        <li>言葉は、表の中で<strong>まっすぐ一列</strong>に並んでいます。向きは、むずかしさによって変わります。</li>
+        <li>見つけたら、言葉の<strong>はじめの文字</strong>から<strong>おわりの文字</strong>まで、指(またはマウス)でなぞります。指をはなすと、合っていれば色がつきます。</li>
+        <li>なぞるのが難しいときは、<strong>はじめの文字をタップ</strong>してから、<strong>おわりの文字をタップ</strong>しても選べます。</li>
+        <li>見つけた言葉は、一覧で線が引かれます。</li>
+        <li>ひらがなの小さい文字や、のばす棒(ー)を使う言葉は出ません。</li>
+      </ul>
+
+      <h3>むずかしさについて</h3>
+      <ul>
+        <li><strong>かんたん</strong>:7×7のマスに、5個の言葉。「右へ」と「下へ」の向きだけです。</li>
+        <li><strong>ふつう</strong>:9×9のマスに、8個の言葉。「右下へ」ななめの向きも加わります。</li>
+        <li><strong>むずかしい</strong>:11×11のマスに、12個の言葉。上向き・左向き・ななめなど、<strong>8方向</strong>すべてがあります。言葉が逆さまに並ぶこともあります。</li>
+      </ul>
+
+      <h3>コツ</h3>
+      <ul>
+        <li>言葉の<strong>最初の1文字</strong>を表から探し、その周りに2文字目があるかを調べると見つけやすくなります。</li>
+        <li>むずかしいときは、「ヒント」を押すと、まだ見つかっていない言葉の、はじめのマスが光ります。</li>
+        <li>むずかしい設定では、言葉が逆さまに並ぶことがあります。文字が右から左、下から上へ並んでいないかも見てみましょう。</li>
+      </ul>
+
+      <h3>よくある質問</h3>
+      <p><strong>途中でやめたら、どうなりますか?</strong><br>ご利用のブラウザの中に、進み具合が自動で保存されます。同じ端末とブラウザで開けば、続きから遊べます。</p>
+      <p><strong>毎回、同じ問題ですか?</strong><br>いいえ。言葉の一覧から、そのつど言葉を選び直して表を作るので、「新しい問題」を押すたびに、ちがう問題になります。</p>
+    </section>

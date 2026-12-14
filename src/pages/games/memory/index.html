@@ -1,0 +1,66 @@
+---
+title: 神経衰弱を無料でオンラインで遊ぶ
+description: 登録不要・無料で遊べる神経衰弱。同じ絵のカードを2枚そろえて消していく定番の記憶ゲーム。3段階の難易度、ベスト記録つき。スマホでもパソコンでも遊べます。
+---
+    <link rel="stylesheet" href="/assets/css/cardgame.css">
+    <link rel="stylesheet" href="/games/memory/style.css">
+
+    <nav class="crumbs" aria-label="現在の場所"><a href="/">トップ</a><span>›</span><span>神経衰弱</span></nav>
+    <h1 class="page-title">神経衰弱</h1>
+    <p class="lead">同じ絵のカードを2枚そろえて消していく、定番の記憶ゲーム。登録なし・無料で、途中から続きも遊べます。</p>
+
+    <div class="gm-wrap" style="max-width: 720px">
+      <div class="gm-top">
+        <div class="gm-stats">
+          <div class="stat"><span class="k">めくった回数</span><span class="v" id="st-moves">0</span></div>
+          <div class="stat"><span class="k">のこり</span><span class="v" id="st-left">0組</span></div>
+          <div class="stat"><span class="k">時間</span><span class="v" id="st-time">00:00</span></div>
+        </div>
+        <div class="gm-seg" role="group" aria-label="むずかしさ">
+          <button type="button" data-level="easy">かんたん</button>
+          <button type="button" data-level="normal">ふつう</button>
+          <button type="button" data-level="hard">むずかしい</button>
+        </div>
+      </div>
+
+      <div id="grid" class="mm-grid" aria-label="カードの盤面"></div>
+
+      <div class="gm-actions">
+        <button type="button" id="btn-new">新しいゲーム</button>
+      </div>
+      <p class="mm-best" id="best"></p>
+      <div class="gm-message" id="msg" hidden></div>
+    </div>
+
+    <noscript><p class="empty">このゲームを遊ぶには、JavaScriptを有効にしてください。</p></noscript>
+    <script type="module" src="/games/memory/game.js"></script>
+
+    <section class="howto">
+      <h2>神経衰弱の遊び方</h2>
+      <p>裏返しに並んだカードを2枚ずつめくり、<strong>同じ絵</strong>をそろえて消していきます。すべての組をそろえたらクリアです。</p>
+
+      <h3>基本のルール</h3>
+      <ul>
+        <li>カードを1枚タップ(クリック)すると、表の絵が見えます。続けてもう1枚めくります。</li>
+        <li>2枚が同じ絵なら、そろって、そのまま表向きで残ります。</li>
+        <li>ちがう絵なら、少しだけ見えたあと、自動で裏に戻ります。どこに何があったか、覚えておきましょう。</li>
+        <li>次のカードを急いでめくりたいときは、そのままタップしてください。すぐに裏へ戻ります。</li>
+      </ul>
+
+      <h3>むずかしさについて</h3>
+      <p>「かんたん」は6組(12枚)、「ふつう」は10組(20枚)、「むずかしい」は15組(30枚)です。カードが多いほど、覚えることが増えます。</p>
+
+      <h3>記録について</h3>
+      <p>「めくった回数」は、2枚めくるごとに1回と数えます。回数が少ないほど上手です。むずかしさごとに、いちばん少なかった回数が「ベスト」として、お使いのブラウザに自動で保存されます。</p>
+
+      <h3>コツ</h3>
+      <ul>
+        <li>最初の1組目は、運まかせです。まずは、はずれてもよいので、たくさんの絵を見て位置を覚えましょう。</li>
+        <li>角や端のカードから順にめくると、位置を覚えやすくなります。</li>
+        <li>「あの絵は、左上のあたりにあった」と、場所を言葉にして覚えると忘れにくくなります。</li>
+      </ul>
+
+      <h3>よくある質問</h3>
+      <p><strong>途中でやめたら、どうなりますか?</strong><br>ご利用のブラウザの中に、進み具合が自動で保存されます。同じ端末とブラウザで開けば、続きから遊べます。</p>
+      <p><strong>脳の運動になりますか?</strong><br>短い時間で、集中して覚える遊びです。気軽な頭の体操として、毎日少しずつ楽しんでください(医療や効果を保証するものではありません)。</p>
+    </section>

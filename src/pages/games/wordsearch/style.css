@@ -1,0 +1,54 @@
+/* ワードサーチ専用のデザイン */
+.ws-grid {
+  --n: 9;
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: repeat(var(--n), 1fr);
+  gap: 2px;
+  width: 100%;
+  max-width: min(560px, max(320px, calc(100vh - 330px)));
+  margin: 0 auto;
+  padding: 6px;
+  box-sizing: border-box;
+  border-radius: 12px;
+  background: #3b3329;
+  box-shadow: var(--shadow, 0 6px 18px rgba(0, 0, 0, 0.12));
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.ws-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  background: #fffdf6;
+  font-size: calc(62cqw / var(--n) * 0.62);
+  font-weight: 800;
+  color: #1f2937;
+  cursor: pointer;
+}
+.ws-cell.sel { background: #f7b955; }
+.ws-cell.anchor { background: #f7b955; outline: 3px solid #c2410c; outline-offset: -3px; }
+.ws-cell.hintcell { animation: wsblink 0.6s 4; }
+@keyframes wsblink { 50% { background: #a7d8ff; } }
+.ws-cell.f0 { background: #ffd9d2; }
+.ws-cell.f1 { background: #d7ecff; }
+.ws-cell.f2 { background: #d8f0c8; }
+.ws-cell.f3 { background: #f3dcff; }
+.ws-cell.f4 { background: #fff0b3; }
+.ws-cell.f5 { background: #c9f1ee; }
+.ws-help { margin: 10px 0 0; text-align: center; color: var(--ink-soft); font-size: 0.95rem; }
+.ws-h { margin: 20px 0 8px; font-size: 1.1rem; }
+.ws-words { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.ws-words li {
+  padding: 6px 14px;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+.ws-words li.found { color: #8a8174; text-decoration: line-through; background: #efe9db; }
+@media (prefers-reduced-motion: reduce) { .ws-cell.hintcell { animation: none; background: #a7d8ff; } }
