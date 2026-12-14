@@ -43,5 +43,14 @@
     "emoji": "🀇",
     "tags": ["無料", "登録不要", "スマホ対応"],
     "published": true
+  },
+  {
+    "id": "crossword",
+    "name": "クロスワード",
+    "url": "/games/crossword/",
+    "description": "カギを読んで、ひらがなを入れていく定番パズル。毎回ちがう問題で、3段階の難易度。",
+    "emoji": "🔤",
+    "tags": ["無料", "登録不要", "スマホ対応"],
+    "published": true
   }
 ]

@@ -1,0 +1,86 @@
+---
+title: クロスワードパズルを無料でオンラインで遊ぶ
+description: 登録不要・無料で遊べるひらがなクロスワード。カギを読んで、マスに文字を入れていきます。3段階の難易度、ヒント・答え合わせ機能つき。毎回ちがう問題で、スマホでもパソコンでも遊べます。
+---
+    <link rel="stylesheet" href="/assets/css/cardgame.css">
+    <link rel="stylesheet" href="/games/crossword/style.css">
+
+    <nav class="crumbs" aria-label="現在の場所"><a href="/">トップ</a><span>›</span><span>クロスワード</span></nav>
+    <h1 class="page-title">クロスワード</h1>
+    <p class="lead">カギを読んで、マスにひらがなを入れていくパズル。毎回ちがう問題が出ます。登録なし・無料で、途中から続きも遊べます。</p>
+
+    <div class="gm-wrap" style="max-width: 760px">
+      <div class="gm-top">
+        <div class="gm-stats">
+          <div class="stat"><span class="k">入力</span><span class="v" id="st-fill">0/0</span></div>
+          <div class="stat"><span class="k">ヒント</span><span class="v" id="st-hint">0回</span></div>
+        </div>
+        <div class="gm-seg" role="group" aria-label="むずかしさ">
+          <button type="button" data-level="easy">かんたん</button>
+          <button type="button" data-level="normal">ふつう</button>
+          <button type="button" data-level="hard">むずかしい</button>
+        </div>
+      </div>
+
+      <div id="grid" class="cw-grid" aria-label="クロスワードの盤面"></div>
+
+      <div class="cw-clue-bar" id="clue-bar" aria-live="polite"></div>
+
+      <div class="cw-pad" id="pad" aria-label="ひらがなキーボード"></div>
+      <div class="cw-pad-tools">
+        <button type="button" id="btn-dakuten">゛ ゜ にする</button>
+        <button type="button" id="btn-erase">1文字消す</button>
+        <button type="button" id="btn-hint">1文字ヒント</button>
+      </div>
+
+      <div class="gm-actions">
+        <button type="button" id="btn-check">答え合わせ</button>
+        <button type="button" id="btn-reveal">この言葉の答え</button>
+        <button type="button" id="btn-new">新しい問題</button>
+      </div>
+
+      <div class="gm-message" id="msg" hidden></div>
+
+      <div class="cw-lists" id="lists">
+        <div><h2>よこのカギ</h2><ol id="list-a"></ol></div>
+        <div><h2>たてのカギ</h2><ol id="list-d"></ol></div>
+      </div>
+    </div>
+
+    <noscript><p class="empty">このゲームを遊ぶには、JavaScriptを有効にしてください。</p></noscript>
+    <script type="module" src="/games/crossword/game.js"></script>
+
+    <section class="howto">
+      <h2>クロスワードの遊び方</h2>
+      <p>「よこのカギ」「たてのカギ」のヒントを読んで、答えの言葉を、ひらがなでマスに入れていきます。すべてのマスが正しく埋まったらクリアです。</p>
+
+      <h3>基本のルール</h3>
+      <ul>
+        <li>盤面にある小さな数字は、カギの番号です。その番号のマスから、右へ(よこ)、または下へ(たて)、言葉が入ります。</li>
+        <li>よこの言葉とたての言葉は、<strong>重なるマスで文字が共通</strong>になります。重なったところをヒントにすると、わからない言葉も解きやすくなります。</li>
+        <li>答えはすべて<strong>ひらがな</strong>です。「ゃ」「っ」などの小さい文字や、のばす棒(ー)を使う言葉は出ません。</li>
+        <li>濁点(゛)や半濁点(゜)のついた文字は、先に「か」や「は」を入れてから、<strong>「゛ ゜ にする」ボタン</strong>で切り替えます(は → ば → ぱ → は…)。</li>
+      </ul>
+
+      <h3>操作のしかた</h3>
+      <ul>
+        <li>マスをタップすると、その言葉のマスが色づいて、上にカギが表示されます。同じマスをもう一度タップすると、よこ⇔たてが切り替わります。</li>
+        <li>下のひらがなボタンで文字を入れると、自動で次のマスへ進みます。パソコンでは、矢印キーで移動し、Backspaceで消せます。</li>
+        <li>下の「カギの一覧」の言葉をタップしても、その言葉のマスへ移れます。完成した言葉は、色が薄くなります。</li>
+        <li><strong>答え合わせ</strong>を押すと、まちがっているマスが赤くなります。<strong>ヒント</strong>は、選んだマスの文字を1つ教えてくれます。<strong>この言葉の答え</strong>で、言葉をまるごと表示できます。</li>
+      </ul>
+
+      <h3>むずかしさについて</h3>
+      <p>「かんたん」は短い言葉(5文字まで)で、7個の言葉を使います。「ふつう」は6文字まで11個、「むずかしい」は8文字まで15個の言葉を使います。言葉が多いほど、重なるマスも増えます。</p>
+
+      <h3>コツ</h3>
+      <ul>
+        <li>まず、答えがすぐにわかるカギから埋めましょう。そのマスが、ほかの言葉のヒントになります。</li>
+        <li>文字数も大切なヒントです。カギのうしろに書いてある「○文字」と、マスの数を見くらべましょう。</li>
+        <li>わからない言葉は、重なるマスの文字から考えると、思い出しやすくなります。</li>
+      </ul>
+
+      <h3>よくある質問</h3>
+      <p><strong>途中でやめたら、どうなりますか?</strong><br>ご利用のブラウザの中に、進み具合が自動で保存されます。同じ端末とブラウザで開けば、続きから遊べます。</p>
+      <p><strong>毎回、同じ問題ですか?</strong><br>いいえ。言葉の一覧から、そのつど組み合わせを作るので、「新しい問題」を押すたびに、ちがう盤面になります。</p>
+    </section>
