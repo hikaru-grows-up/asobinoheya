@@ -10,6 +10,7 @@ function note(f, o) {
   if (f.id === 'CW-F2') return `選択中のマスに、まちがった文字が入っています(正解は「${o.answer}」)。`;
   if (f.id === 'WS-F1') return `のこりの言葉は「${o.left}」です。`;
   if (f.id === 'MM-F1') return `のこっている2枚は、盤面の ${o.pair.map((i) => i + 1).join('番目と')}番目のカードです(左上から数える)。`;
+  if (f.id.startsWith('SC-F')) return `対象の牌(行・列は1から数える): ${o.cells}。`;
   return '';
 }
 
