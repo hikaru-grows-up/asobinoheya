@@ -59,6 +59,8 @@ if (root) {
       }
     });
     root.addEventListener('pointercancel', () => { x0 = null; });
+    // 画像やリンクを「つかんで動かす」ブラウザ標準の動きが、スワイプを横取りしないようにする
+    root.addEventListener('dragstart', (e) => e.preventDefault());
     // スワイプ後に、リンクが押されたことにならないようにする
     root.addEventListener('click', (e) => { if (root._swiped) { e.preventDefault(); root._swiped = false; } }, true);
     start();

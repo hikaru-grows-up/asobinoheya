@@ -50,6 +50,7 @@
   border-radius: 8px;
   background: #3b3329;
 }
+.sl-goal[hidden] { display: none; }
 .sl-goal span {
   display: flex;
   align-items: center;

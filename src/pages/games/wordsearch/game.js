@@ -14,6 +14,8 @@ let timerId = null;
 // 選択中の状態
 let anchor = null; // タップ2回方式の、1回目のマス
 let dragStart = null;
+let dragX = 0;
+let dragY = 0;
 let preview = [];
 
 const fmt = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
@@ -140,6 +142,8 @@ gridEl.addEventListener('pointerdown', (e) => {
     return;
   }
   dragStart = i;
+  dragX = e.clientX;
+  dragY = e.clientY;
   preview = [i];
   paint();
 });
@@ -155,7 +159,11 @@ function endDrag(e) {
   const i = cellAt(e.clientX, e.clientY);
   const s = dragStart;
   dragStart = null;
-  if (i < 0 || i === s) {
+  if (i < 0 && Math.hypot(e.clientX - dragX, e.clientY - dragY) > 12) {
+    // 盤面の外まで引っぱって離した:選びかけを取り消す
+    preview = [];
+    paint();
+  } else if (i < 0 || i === s) {
     // その場でのタップ:1回目なら目印をつける(もう一度同じ所なら解除)
     anchor = anchor === s ? null : s;
     preview = [];
@@ -164,7 +172,8 @@ function endDrag(e) {
     tryLine(s, i);
   }
 }
-gridEl.addEventListener('pointerup', endDrag);
+// 盤面の外で指やマウスを離しても終わらせられるよう、ページ全体で受ける
+window.addEventListener('pointerup', endDrag);
 gridEl.addEventListener('pointercancel', () => {
   dragStart = null;
   preview = [];
