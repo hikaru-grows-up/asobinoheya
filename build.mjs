@@ -105,6 +105,7 @@ await cp(path.join(srcDir, 'assets'), path.join(distDir, 'assets'), { recursive:
 
 // ページを生成(html 以外のファイルはそのままコピー)
 let pageCount = 0;
+const sitemapUrls = []; // 検索エンジンに知らせるページ
 for await (const file of walk(pagesDir)) {
   const rel = path.relative(pagesDir, file);
   const out = path.join(distDir, rel);
@@ -124,13 +125,26 @@ for await (const file of walk(pagesDir)) {
     title: esc(pageTitle),
     description: esc(meta.description || site.description),
     canonical: esc(site.url + urlPath),
+    ogImage: esc(site.url + '/assets/img/og.png'),
     siteName: esc(site.name),
     year: String(new Date().getFullYear()),
     content,
   });
   await writeFile(out, html, 'utf8');
   pageCount++;
+  if (!/noindex/.test(body)) sitemapUrls.push(site.url + urlPath);
 }
+
+// 検索エンジン向け:sitemap.xml と robots.txt(ページが増えても自動で更新される)
+sitemapUrls.sort();
+await writeFile(
+  path.join(distDir, 'sitemap.xml'),
+  '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+    sitemapUrls.map((u) => `  <url><loc>${esc(u)}</loc></url>`).join('\n') +
+    '\n</urlset>\n',
+  'utf8'
+);
+await writeFile(path.join(distDir, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${site.url}/sitemap.xml\n`, 'utf8');
 
 // 独自ドメインの設定ファイル(GitHub Pages 用)
 if (site.customDomain) {
