@@ -1,0 +1,74 @@
+---
+title: スパイダーソリティアを無料でオンラインで遊ぶ
+description: 登録不要・無料で遊べるスパイダーソリティア。1色・2色・4色の3段階。タップで自動移動、ヒントや1つ戻す機能つき。スマホでもパソコンでも遊べます。
+---
+    <link rel="stylesheet" href="/assets/css/cardgame.css">
+
+    <nav class="crumbs" aria-label="現在の場所"><a href="/">トップ</a><span>›</span><span>スパイダーソリティア</span></nav>
+    <h1 class="page-title">スパイダーソリティア</h1>
+    <p class="lead">104枚のカードで遊ぶ、人気のトランプ1人遊び。登録なし・無料で、途中から続きも遊べます。</p>
+
+    <div class="gm-wrap">
+      <div class="gm-top">
+        <div class="gm-stats">
+          <div class="stat"><span class="k">完成</span><span class="v" id="st-done">0/8</span></div>
+          <div class="stat"><span class="k">手数</span><span class="v" id="st-moves">0</span></div>
+          <div class="stat"><span class="k">時間</span><span class="v" id="st-time">00:00</span></div>
+        </div>
+        <div class="gm-seg" role="group" aria-label="マークの数(むずかしさ)">
+          <button type="button" data-suits="1">1色(やさしい)</button>
+          <button type="button" data-suits="2">2色</button>
+          <button type="button" data-suits="4">4色</button>
+        </div>
+      </div>
+
+      <div class="cardtable dense" id="table">
+        <div class="ct-row" id="row-top"></div>
+        <div class="ct-row" id="row-tab"></div>
+      </div>
+
+      <div class="gm-actions">
+        <button type="button" id="btn-new">新しいゲーム</button>
+        <button type="button" id="btn-undo">1つ戻す</button>
+        <button type="button" id="btn-hint">ヒント</button>
+      </div>
+
+      <div class="gm-message" id="msg" hidden></div>
+    </div>
+
+    <noscript><p class="empty">このゲームを遊ぶには、JavaScriptを有効にしてください。</p></noscript>
+    <script type="module" src="/games/spider/game.js"></script>
+
+    <section class="howto">
+      <h2>スパイダーソリティアの遊び方</h2>
+      <p>場に並んだカードを動かして、<strong>同じマークで、キング(K)からエース(A)まで13枚をそろえる</strong>と、その組が消えます。8組すべて消したらクリアです。</p>
+
+      <h3>基本のルール</h3>
+      <ul>
+        <li>カードは、<strong>数字が1つ大きいカードの上</strong>に重ねられます(マークは何でもOK。たとえば、ハートの8の上に、スペードの7)。</li>
+        <li>まとめて動かせるのは、<strong>同じマークで、数字が1つずつ小さくなって並んだ</strong>カードだけです。</li>
+        <li>空いた列には、どのカードでも置けます。</li>
+        <li>左上の山札を押すと、<strong>全部の列に1枚ずつ</strong>新しいカードが配られます(配れるのは5回まで)。<strong>空の列があるときは、配れません</strong>。</li>
+      </ul>
+
+      <h3>操作のしかた</h3>
+      <ul>
+        <li><strong>カードを押す(タップ)</strong>と、動かせる場所に自動で動きます。同じマークの上があれば、そこを優先します。</li>
+        <li>カードを<strong>つかんで動かす(ドラッグ)</strong>こともできます。重なった並びは、途中のカードをつかむと、そこから下を全部持ち上げられます。</li>
+        <li><strong>ヒント</strong>を押すと、次の一手が光ります。<strong>1つ戻す</strong>で、何回でも取り消せます。</li>
+      </ul>
+
+      <h3>むずかしさについて</h3>
+      <p>使うマークの数で、むずかしさが変わります。「1色」はスペードだけで、はじめての方におすすめです。「2色」「4色」とマークが増えるほど、そろえるのが難しくなります。</p>
+
+      <h3>コツ</h3>
+      <ul>
+        <li>裏向きのカードが多い列から、先にめくりましょう。</li>
+        <li>空の列は貴重です。できるだけ早く1つ作ると、有利になります。</li>
+        <li>山札を配る前に、できるだけ動かせるカードを動かしておきましょう。</li>
+      </ul>
+
+      <h3>よくある質問</h3>
+      <p><strong>途中でやめたら、どうなりますか?</strong><br>ご利用のブラウザの中に、進み具合が自動で保存されます。同じ端末とブラウザで開けば、続きから遊べます。</p>
+      <p><strong>必ずクリアできますか?</strong><br>配られ方によっては、クリアできないこともあります。「1つ戻す」で戻ってやり直すか、「新しいゲーム」で配り直してください。</p>
+    </section>

@@ -16,5 +16,14 @@
     "emoji": "🃏",
     "tags": ["無料", "登録不要", "スマホ対応"],
     "published": true
+  },
+  {
+    "id": "spider",
+    "name": "スパイダーソリティア",
+    "url": "/games/spider/",
+    "description": "104枚で遊ぶ人気のトランプ1人遊び。1色・2色・4色で、むずかしさを選べます。",
+    "emoji": "🕷️",
+    "tags": ["無料", "登録不要", "スマホ対応"],
+    "published": true
   }
 ]

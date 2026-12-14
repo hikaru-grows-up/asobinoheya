@@ -193,6 +193,12 @@
   pointer-events: none;
 }
 
+/* 列が多いゲーム(スパイダー): カードが小さいので、文字を大きめにして中央のマークを消す */
+.cardtable.dense .card .rk { font-size: max(calc(var(--cw) * 0.36), 11px); left: 2px; top: 1px; }
+.cardtable.dense .card .ct { display: none; }
+.cardtable.dense .card.up.top-card .ct { display: block; font-size: calc(var(--cw) * 0.5); }
+.cardtable.dense .badge { right: 2px; bottom: 2px; font-size: 0.7rem; padding: 0 4px; min-width: 18px; }
+
 .drag-layer { position: fixed; left: 0; top: 0; width: 0; height: 0; z-index: 1000; pointer-events: none; }
 .drag-layer .card { position: fixed; box-shadow: 0 10px 22px rgba(0, 0, 0, 0.5); opacity: 1; }
 
