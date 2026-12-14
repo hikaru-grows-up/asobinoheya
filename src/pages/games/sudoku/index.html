@@ -1,0 +1,67 @@
+---
+title: 数独(ナンプレ)を無料でオンラインで遊ぶ
+description: 登録不要・無料で遊べる数独(ナンプレ)。やさしい・ふつう・むずかしいの3段階で、メモ機能やヒントもあります。スマホでもパソコンでも遊べます。
+---
+    <link rel="stylesheet" href="/games/sudoku/style.css">
+
+    <h1>数独(ナンプレ)</h1>
+    <p class="lead">登録なし・無料で遊べます。途中でやめても、続きから再開できます。</p>
+
+    <div class="sudoku">
+      <div class="sd-levels" role="group" aria-label="難易度を選ぶ">
+        <button type="button" data-level="easy">やさしい</button>
+        <button type="button" data-level="normal">ふつう</button>
+        <button type="button" data-level="hard">むずかしい</button>
+      </div>
+
+      <div class="sd-status">
+        <span id="sd-level"></span>
+        <span id="sd-time">00:00</span>
+        <span id="sd-hints">ヒント 0回</span>
+      </div>
+
+      <div class="sd-board" id="sd-board" role="group" aria-label="数独の盤面"></div>
+
+      <div class="sd-tools">
+        <button type="button" id="sd-note" aria-pressed="false">メモ</button>
+        <button type="button" id="sd-erase">消す</button>
+        <button type="button" id="sd-undo">戻す</button>
+        <button type="button" id="sd-hint">ヒント</button>
+      </div>
+
+      <div class="sd-pad" id="sd-pad"></div>
+
+      <label class="sd-opt"><input type="checkbox" id="sd-errors" checked> まちがいを赤く表示する</label>
+
+      <div class="sd-message" id="sd-message" hidden></div>
+    </div>
+
+    <noscript><p class="empty">このゲームを遊ぶには、JavaScriptを有効にしてください。</p></noscript>
+
+    <script type="module" src="/games/sudoku/game.js"></script>
+
+    <section class="howto">
+      <h2>数独(ナンプレ)の遊び方</h2>
+      <p>9×9のマスに、1〜9の数字を入れるパズルです。次の3つのルールを守って、すべてのマスを埋めたらクリアです。</p>
+      <ul>
+        <li>同じ<strong>横の列</strong>に、同じ数字を2回入れない</li>
+        <li>同じ<strong>たての列</strong>に、同じ数字を2回入れない</li>
+        <li>太い線で囲まれた<strong>3×3のブロック</strong>の中にも、同じ数字を2回入れない</li>
+      </ul>
+
+      <h3>操作のしかた</h3>
+      <ul>
+        <li>マスをタップして選び、下の数字ボタンを押すと入ります。パソコンでは、キーボードの数字キーも使えます。</li>
+        <li><strong>メモ</strong>をオンにすると、候補の数字を小さく書き込めます。</li>
+        <li>入れた数字を間違えたら、<strong>消す</strong>か<strong>戻す</strong>で直せます。</li>
+        <li>行き詰まったら<strong>ヒント</strong>を押すと、選んでいるマス(または間違っているマス)の答えが入ります。</li>
+        <li>数字ボタンの「のこり」は、まだ入れていない数字の個数です。</li>
+      </ul>
+
+      <h3>難易度について</h3>
+      <p>最初から入っている数字の数で、難しさを変えています。「やさしい」は数字が多く、「むずかしい」は少なくなります。どの問題も、答えは必ず1通りだけです。</p>
+
+      <h3>よくある質問</h3>
+      <p><strong>途中でやめたら、どうなりますか?</strong><br>ご利用のブラウザの中に、進み具合が自動で保存されます。同じ端末とブラウザで開けば、続きから遊べます。</p>
+      <p><strong>個人情報は集めていますか?</strong><br>登録やログインは不要で、入力された情報をこちらで集めることはありません。</p>
+    </section>

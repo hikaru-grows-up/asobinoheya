@@ -1,9 +1,9 @@
 [
   {
     "id": "sudoku",
-    "name": "数独",
+    "name": "数独(ナンプレ)",
     "url": "/games/sudoku/",
-    "description": "定番の数字パズル。やさしい〜むずかしいまで。",
-    "published": false
+    "description": "定番の数字パズル。やさしい〜むずかしいまで3段階。",
+    "published": true
   }
 ]
