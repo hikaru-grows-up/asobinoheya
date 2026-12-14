@@ -4,6 +4,7 @@
 
 import { readFile, writeFile, mkdir, cp, readdir, rm } from 'node:fs/promises';
 import { readFileSync } from 'node:fs';
+import { execSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -112,5 +113,10 @@ for await (const file of walk(pagesDir)) {
 if (site.customDomain) {
   await writeFile(path.join(distDir, 'CNAME'), site.customDomain + '\n', 'utf8');
 }
+
+// 試験や不具合の連絡で「どの版か」を言えるように、版の情報を書き出す
+let rev = 'unknown';
+try { rev = execSync('git rev-parse --short HEAD', { cwd: root, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim(); } catch { /* git が無くても続ける */ }
+await writeFile(path.join(distDir, 'version.txt'), `commit: ${rev}\nbuilt: ${new Date().toISOString()}\n`);
 
 console.log(`ビルド完了: ${pageCount} ページ, 公開ゲーム ${games.length} 本 → dist/`);

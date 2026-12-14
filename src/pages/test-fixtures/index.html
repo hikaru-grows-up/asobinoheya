@@ -1,0 +1,14 @@
+---
+title: 試験用の盤面
+description: 動作試験のための、固定の盤面を用意するページです。
+---
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="stylesheet" href="/assets/css/cardgame.css">
+    <h1 class="page-title">試験用の盤面</h1>
+    <p class="lead">動作試験のためのページです。ボタンを押すと、そのゲームの<strong>ブラウザ内の保存データを書き換えて</strong>、決まった盤面でゲームを開きます。いまの進み具合は失われます。サーバーには何も送られません。</p>
+    <div class="gm-wrap" style="max-width: 760px">
+      <div class="gm-actions"><button type="button" id="clear-all">このサイトの保存データを、すべて消す(初期状態にする)</button></div>
+      <p id="clear-msg" class="lead"></p>
+      <ul id="list" style="list-style:none;padding:0;display:grid;gap:12px"></ul>
+    </div>
+    <script type="module" src="/test-fixtures/page.js"></script>
