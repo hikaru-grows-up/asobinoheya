@@ -34,5 +34,14 @@
     "emoji": "🀄",
     "tags": ["無料", "登録不要", "スマホ対応"],
     "published": true
+  },
+  {
+    "id": "sichuan",
+    "name": "四川省(二角取り)",
+    "url": "/games/sichuan/",
+    "description": "同じ麻雀牌を、曲がり角2回以内の線でつないで消すパズル。3段階の難易度。",
+    "emoji": "🀇",
+    "tags": ["無料", "登録不要", "スマホ対応"],
+    "published": true
   }
 ]

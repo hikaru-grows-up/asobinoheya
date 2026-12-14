@@ -1,0 +1,76 @@
+---
+title: 四川省(二角取り)を無料でオンラインで遊ぶ
+description: 登録不要・無料で遊べる四川省(二角取り)。同じ麻雀牌を、曲がり角2回以内の線でつないで消すパズル。3段階の難易度、ヒント・並べ直し機能つき。スマホでもパソコンでも遊べます。
+---
+    <link rel="stylesheet" href="/assets/css/cardgame.css">
+    <link rel="stylesheet" href="/assets/css/mahjong.css">
+
+    <nav class="crumbs" aria-label="現在の場所"><a href="/">トップ</a><span>›</span><span>四川省(二角取り)</span></nav>
+    <h1 class="page-title">四川省(二角取り)</h1>
+    <p class="lead">同じ牌を、線でつないで消していく麻雀牌パズル。登録なし・無料で、途中から続きも遊べます。</p>
+
+    <div class="gm-wrap" style="max-width: 940px">
+      <div class="gm-top">
+        <div class="gm-stats">
+          <div class="stat"><span class="k">のこり</span><span class="v" id="st-left">0</span></div>
+          <div class="stat"><span class="k">時間</span><span class="v" id="st-time">00:00</span></div>
+          <div class="stat"><span class="k">並べ直し</span><span class="v" id="st-shuf">0回</span></div>
+        </div>
+        <div class="gm-seg" role="group" aria-label="むずかしさ">
+          <button type="button" data-level="easy">かんたん</button>
+          <button type="button" data-level="normal">ふつう</button>
+          <button type="button" data-level="hard">むずかしい</button>
+        </div>
+      </div>
+
+      <div class="mj-wrap" id="wrap">
+        <div class="mj-board" id="board"></div>
+      </div>
+
+      <div class="gm-actions four">
+        <button type="button" id="btn-new">新しいゲーム</button>
+        <button type="button" id="btn-undo">1つ戻す</button>
+        <button type="button" id="btn-hint">ヒント</button>
+        <button type="button" id="btn-shuffle">並べ直す</button>
+      </div>
+
+      <div class="gm-message" id="msg" hidden></div>
+    </div>
+
+    <noscript><p class="empty">このゲームを遊ぶには、JavaScriptを有効にしてください。</p></noscript>
+    <script type="module" src="/games/sichuan/game.js"></script>
+
+    <section class="howto">
+      <h2>四川省(二角取り)の遊び方</h2>
+      <p>盤面にならんだ麻雀牌の中から、<strong>同じ絵柄の牌を2枚</strong>選んで、<strong>線でつなげる</strong>と消えます。全部の牌を消したらクリアです。</p>
+
+      <h3>基本のルール</h3>
+      <ul>
+        <li>2枚の牌を、<strong>曲がり角が2回までの線</strong>でつなげられると、消せます(つなげた線が、一瞬だけ光って見えます)。</li>
+        <li>線が通れるのは、<strong>空いているマス</strong>と、<strong>盤面のまわりの外側</strong>です。ほかの牌の上は通れません。</li>
+        <li>花の牌(梅・蘭・菊・竹)どうし、季節の牌(春・夏・秋・冬)どうしは、<strong>絵柄が違っても</strong>消せます。</li>
+        <li>牌を消すと、そのマスが空いて、ほかの牌をつなげやすくなります。</li>
+      </ul>
+
+      <h3>操作のしかた</h3>
+      <ul>
+        <li>牌をタップして選び、もう1枚、同じ絵柄の牌をタップします。線がつながれば消えます。</li>
+        <li>同じ絵柄でも、線がつながらないときは、牌がぶるっと震えます。</li>
+        <li><strong>ヒント</strong>を押すと、いま消せる組が光ります。<strong>1つ戻す</strong>で、取り消せます。</li>
+        <li>消せる組がなくなったら、<strong>並べ直す</strong>で、残りの牌をシャッフルできます。</li>
+      </ul>
+
+      <h3>むずかしさについて</h3>
+      <p>「かんたん」は牌の種類が少なく、盤面も小さめです。「むずかしい」は、144枚の牌すべてを使います。種類が多いほど、同じ牌が散らばるので、つなげる組を探すのが大変になります。</p>
+
+      <h3>コツ</h3>
+      <ul>
+        <li>盤面のふちにある牌は、外側を通る線をつくりやすく、消しやすい牌です。</li>
+        <li>すき間(空きマス)が増えるほど、つなげられる線が増えます。まず、近くにある同じ牌から消しましょう。</li>
+        <li>同じ絵柄は4枚あります。迷ったときは、4枚のうち、ほかの牌に邪魔されない2枚を選びましょう。</li>
+      </ul>
+
+      <h3>よくある質問</h3>
+      <p><strong>途中でやめたら、どうなりますか?</strong><br>ご利用のブラウザの中に、進み具合が自動で保存されます。同じ端末とブラウザで開けば、続きから遊べます。</p>
+      <p><strong>必ずクリアできますか?</strong><br>配られ方によっては、行き詰まることもあります。そのときは、並べ直すか、1つ戻してやり直してください。</p>
+    </section>
