@@ -36,10 +36,17 @@ function renderGameList() {
     return '<p class="empty">ゲームは準備中です。もうしばらくお待ちください。</p>';
   }
   const items = games
-    .map(
-      (g) =>
-        `<li><a href="${esc(g.url)}"><strong>${esc(g.name)}</strong><span>${esc(g.description)}</span></a></li>`
-    )
+    .map((g) => {
+      const tags = (g.tags || []).map((t) => `<span class="tag">${esc(t)}</span>`).join('');
+      return (
+        `<li class="game-card"><a href="${esc(g.url)}">` +
+        `<span class="game-card__art" aria-hidden="true">${esc(g.emoji || '🎮')}</span>` +
+        `<span class="game-card__body"><strong>${esc(g.name)}</strong>` +
+        `<span class="game-card__desc">${esc(g.description)}</span>` +
+        `<span class="tags">${tags}</span></span>` +
+        `<span class="game-card__cta">あそぶ →</span></a></li>`
+      );
+    })
     .join('\n');
   return `<ul class="game-list">\n${items}\n</ul>`;
 }

@@ -2,8 +2,27 @@
 title:
 description: 登録なし・無料で、ブラウザですぐに遊べるパズルやゲームを集めたサイトです。
 ---
-    <h1>{{siteName}}</h1>
-    <p class="lead">ブラウザですぐ遊べる、無料のゲームを集めています。</p>
+    <section class="hero">
+      <div class="hero__text">
+        <p class="eyebrow">無料・登録不要</p>
+        <h1>ブラウザですぐ遊べる<br>無料のパズルゲーム</h1>
+        <p>インストールも会員登録も要りません。スマホでもパソコンでも、思い立ったらすぐに遊べます。</p>
+        <a class="btn" href="/games/sudoku/">数独を遊ぶ</a>
+      </div>
+      <div class="hero__art" aria-hidden="true">
+        <span class="b">4</span><span>9</span><span>2</span>
+        <span>3</span><span class="o">5</span><span class="b">7</span>
+        <span>8</span><span class="b">1</span><span>6</span>
+      </div>
+    </section>
 
-    <h2>ゲーム一覧</h2>
-    {{games}}
+    <section id="games">
+      <h2 class="section-title">ゲーム一覧</h2>
+      {{games}}
+    </section>
+
+    <ul class="features">
+      <li><strong>登録いらず</strong><span>会員登録やログインはありません。開いたその場で遊べます。</span></li>
+      <li><strong>スマホでもパソコンでも</strong><span>画面の大きさに合わせて、見やすく操作しやすい形になります。</span></li>
+      <li><strong>途中から再開できる</strong><span>進み具合は、お使いのブラウザに自動で保存されます。</span></li>
+    </ul>

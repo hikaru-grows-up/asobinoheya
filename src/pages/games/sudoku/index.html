@@ -4,10 +4,11 @@ description: 登録不要・無料で遊べる数独(ナンプレ)。やさし�
 ---
     <link rel="stylesheet" href="/games/sudoku/style.css">
 
-    <h1>数独(ナンプレ)</h1>
+    <nav class="crumbs" aria-label="現在の場所"><a href="/">トップ</a><span>›</span><span>数独(ナンプレ)</span></nav>
+    <h1 class="page-title">数独(ナンプレ)</h1>
     <p class="lead">登録なし・無料で遊べます。途中でやめても、続きから再開できます。</p>
 
-    <div class="sudoku">
+    <div class="sd-layout">
       <div class="sd-levels" role="group" aria-label="難易度を選ぶ">
         <button type="button" data-level="easy">やさしい</button>
         <button type="button" data-level="normal">ふつう</button>
@@ -15,9 +16,9 @@ description: 登録不要・無料で遊べる数独(ナンプレ)。やさし�
       </div>
 
       <div class="sd-status">
-        <span id="sd-level"></span>
-        <span id="sd-time">00:00</span>
-        <span id="sd-hints">ヒント 0回</span>
+        <div class="stat"><span class="k">難易度</span><span class="v" id="sd-level"></span></div>
+        <div class="stat"><span class="k">時間</span><span class="v" id="sd-time">00:00</span></div>
+        <div class="stat"><span class="k">ヒント</span><span class="v" id="sd-hints">0回</span></div>
       </div>
 
       <div class="sd-board" id="sd-board" role="group" aria-label="数独の盤面"></div>
@@ -51,7 +52,7 @@ description: 登録不要・無料で遊べる数独(ナンプレ)。やさし�
 
       <h3>操作のしかた</h3>
       <ul>
-        <li>マスをタップして選び、下の数字ボタンを押すと入ります。パソコンでは、キーボードの数字キーも使えます。</li>
+        <li>マスをタップして選び、数字ボタンを押すと入ります。パソコンでは、キーボードの数字キーも使えます。</li>
         <li><strong>メモ</strong>をオンにすると、候補の数字を小さく書き込めます。</li>
         <li>入れた数字を間違えたら、<strong>消す</strong>か<strong>戻す</strong>で直せます。</li>
         <li>行き詰まったら<strong>ヒント</strong>を押すと、選んでいるマス(または間違っているマス)の答えが入ります。</li>

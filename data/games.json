@@ -3,7 +3,9 @@
     "id": "sudoku",
     "name": "数独(ナンプレ)",
     "url": "/games/sudoku/",
-    "description": "定番の数字パズル。やさしい〜むずかしいまで3段階。",
+    "description": "定番の数字パズル。やさしい・ふつう・むずかしいの3段階で、メモやヒントも使えます。",
+    "emoji": "🔢",
+    "tags": ["無料", "登録不要", "スマホ対応"],
     "published": true
   }
 ]

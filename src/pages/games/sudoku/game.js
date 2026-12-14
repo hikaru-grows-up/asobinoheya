@@ -128,7 +128,7 @@ function render() {
 
 function updateStatus() {
   $('sd-time').textContent = fmtTime(state.seconds);
-  $('sd-hints').textContent = `ヒント ${state.hints}回`;
+  $('sd-hints').textContent = `${state.hints}回`;
 }
 
 function showMessage(html) {
