@@ -115,12 +115,14 @@ button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 
 .hero__show { min-width: 0; }
 .carousel { position: relative; }
-.carousel__track { list-style: none; margin: 0; padding: 0; position: relative; }
-.slide { display: none; }
-.slide.is-active { display: block; animation: slide-in 0.35s ease; }
-@keyframes slide-in { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
+.carousel__track { list-style: none; margin: 0; padding: 0; display: grid; }
+/* 全スライドを同じ場所に重ねる(高さは、いちばん高いスライドにそろう。切り替わっても下が動かない) */
+.slide { grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: opacity 0.3s ease, visibility 0s linear 0.3s; }
+.slide.is-active { visibility: visible; opacity: 1; transition: opacity 0.3s ease; }
 .slide a {
   display: block;
+  height: 100%;
+  box-sizing: border-box;
   overflow: hidden;
   border-radius: 20px;
   background: var(--surface);
@@ -147,7 +149,7 @@ button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
   transform: translate(-50%, -50%); border-radius: 50%; background: #e6c3a4;
 }
 .carousel__dot[aria-current="true"]::after { background: var(--brand); }
-@media (prefers-reduced-motion: reduce) { .slide.is-active { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .slide, .slide.is-active { transition: none; } }
 
 /* ---------- ゲームのカード ---------- */
 .game-list {
