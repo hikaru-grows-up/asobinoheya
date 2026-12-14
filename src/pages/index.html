@@ -6,15 +6,15 @@ description: 登録なし・無料で、ブラウザですぐに遊べるパズ�
       <div class="hero__text">
         <p class="eyebrow">無料・登録不要</p>
         <h1>ブラウザですぐ遊べる<br>無料のパズルゲーム</h1>
-        <p>インストールも会員登録も要りません。スマホでもパソコンでも、思い立ったらすぐに遊べます。</p>
-        <a class="btn" href="/games/sudoku/">数独を遊ぶ</a>
+        <p>インストールも会員登録も要りません。数独・トランプ・麻雀・クロスワードなど、{{gameCount}}種類のゲームを、スマホでもパソコンでも、思い立ったらすぐに遊べます。</p>
+        <a class="btn" href="#games">ゲーム一覧を見る</a>
       </div>
-      <div class="hero__art" aria-hidden="true">
-        <span class="b">4</span><span>9</span><span>2</span>
-        <span>3</span><span class="o">5</span><span class="b">7</span>
-        <span>8</span><span class="b">1</span><span>6</span>
+      <div class="hero__show">
+        {{heroSlides}}
       </div>
     </section>
+
+    <script type="module" src="/assets/js/carousel.js"></script>
 
     <section id="games">
       <h2 class="section-title">ゲーム一覧</h2>

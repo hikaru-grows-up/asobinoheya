@@ -61,6 +61,29 @@ function renderGameList() {
   return `<ul class="game-list">\n${items}\n</ul>`;
 }
 
+// トップのカルーセル(games.json から自動で作る。ゲームを足すと、スライドも増える)
+function renderHeroSlides() {
+  if (games.length === 0) return '';
+  const slides = games
+    .map((g, i) =>
+      `<li class="slide${i === 0 ? ' is-active' : ''}" role="group" aria-roledescription="スライド" aria-label="${i + 1} / ${games.length}">` +
+      `<a href="${esc(g.url)}" tabindex="${i === 0 ? '0' : '-1'}">` +
+      `<span class="slide__art" aria-hidden="true" style="background:${esc(g.color || '')}">${cardArt(g)}</span>` +
+      `<span class="slide__body"><strong>${esc(g.name)}</strong><span>${esc(g.description)}</span></span>` +
+      `<span class="slide__cta">あそぶ →</span></a></li>`
+    )
+    .join('\n');
+  return (
+    `<div class="carousel" role="region" aria-roledescription="カルーセル" aria-label="ゲームの紹介">` +
+    `<ul class="carousel__track">\n${slides}\n</ul>` +
+    `<div class="carousel__ctrl" hidden>` +
+    `<button type="button" class="carousel__btn" data-dir="-1" aria-label="前のゲーム">‹</button>` +
+    `<span class="carousel__dots"></span>` +
+    `<button type="button" class="carousel__btn" data-dir="1" aria-label="次のゲーム">›</button>` +
+    `</div></div>`
+  );
+}
+
 function fill(template, vars) {
   return template.replace(/\{\{(\w+)\}\}/g, (_, key) => (key in vars ? vars[key] : ''));
 }
@@ -96,7 +119,7 @@ for await (const file of walk(pagesDir)) {
   const urlPath = '/' + rel.split(path.sep).join('/').replace(/index\.html$/, '');
   const pageTitle = meta.title ? `${meta.title} | ${site.name}` : `${site.name} - ${site.tagline}`;
 
-  const content = fill(body, { games: renderGameList(), siteName: esc(site.name) });
+  const content = fill(body, { games: renderGameList(), heroSlides: renderHeroSlides(), gameCount: String(games.length), siteName: esc(site.name) });
   const html = fill(layout, {
     title: esc(pageTitle),
     description: esc(meta.description || site.description),
