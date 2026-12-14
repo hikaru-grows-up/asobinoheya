@@ -25,5 +25,14 @@
     "emoji": "🕷️",
     "tags": ["無料", "登録不要", "スマホ対応"],
     "published": true
+  },
+  {
+    "id": "shanghai",
+    "name": "上海(麻雀ソリティア)",
+    "url": "/games/shanghai/",
+    "description": "同じ麻雀牌を2枚ずつ消していく定番パズル。必ず最後まで消せる配牌です。",
+    "emoji": "🀄",
+    "tags": ["無料", "登録不要", "スマホ対応"],
+    "published": true
   }
 ]

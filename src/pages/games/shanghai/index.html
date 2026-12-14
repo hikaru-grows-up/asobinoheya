@@ -1,0 +1,70 @@
+---
+title: 上海(麻雀ソリティア)を無料でオンラインで遊ぶ
+description: 登録不要・無料で遊べる上海(麻雀牌ソリティア)。同じ牌を2枚ずつ選んで消していく定番パズル。ヒント・1つ戻す・並べ直し機能つき。スマホでもパソコンでも遊べます。
+---
+    <link rel="stylesheet" href="/assets/css/cardgame.css">
+    <link rel="stylesheet" href="/assets/css/mahjong.css">
+
+    <nav class="crumbs" aria-label="現在の場所"><a href="/">トップ</a><span>›</span><span>上海(麻雀ソリティア)</span></nav>
+    <h1 class="page-title">上海(麻雀ソリティア)</h1>
+    <p class="lead">同じ牌を2枚ずつ選んで消していく、定番の麻雀牌パズル。登録なし・無料で、途中から続きも遊べます。</p>
+
+    <div class="gm-wrap" style="max-width: 940px">
+      <div class="gm-top">
+        <div class="gm-stats">
+          <div class="stat"><span class="k">のこり</span><span class="v" id="st-left">144</span></div>
+          <div class="stat"><span class="k">時間</span><span class="v" id="st-time">00:00</span></div>
+          <div class="stat"><span class="k">並べ直し</span><span class="v" id="st-shuf">0回</span></div>
+        </div>
+        <label class="sd-opt"><input type="checkbox" id="opt-dim" checked> 動かせない牌を暗くする</label>
+      </div>
+
+      <div class="mj-wrap" id="wrap">
+        <div class="mj-board" id="board"></div>
+      </div>
+      <p class="mj-note">スマホでは、横向きにすると牌が大きくなって遊びやすくなります。</p>
+
+      <div class="gm-actions four">
+        <button type="button" id="btn-new">新しいゲーム</button>
+        <button type="button" id="btn-undo">1つ戻す</button>
+        <button type="button" id="btn-hint">ヒント</button>
+        <button type="button" id="btn-shuffle">並べ直す</button>
+      </div>
+
+      <div class="gm-message" id="msg" hidden></div>
+    </div>
+
+    <noscript><p class="empty">このゲームを遊ぶには、JavaScriptを有効にしてください。</p></noscript>
+    <script type="module" src="/games/shanghai/game.js"></script>
+
+    <section class="howto">
+      <h2>上海(麻雀ソリティア)の遊び方</h2>
+      <p>積み上げられた144枚の麻雀牌から、<strong>同じ絵柄の牌を2枚ずつ</strong>選んで消していきます。全部の牌を消したらクリアです。</p>
+
+      <h3>基本のルール</h3>
+      <ul>
+        <li>選べるのは、<strong>上に別の牌が乗っておらず</strong>、<strong>左右のどちらかが空いている</strong>牌だけです。</li>
+        <li>同じ絵柄の牌を、続けて2枚タップすると消えます。</li>
+        <li><strong>花の牌</strong>(梅・蘭・菊・竹)どうし、<strong>季節の牌</strong>(春・夏・秋・冬)どうしは、<strong>絵柄が違っても</strong>消せます。</li>
+        <li>牌の種類は、萬子(一〜九の漢数字と「萬」)、筒子(丸の数)、索子(棒の数)、東南西北、白・發・中、花、季節です。</li>
+      </ul>
+
+      <h3>操作のしかた</h3>
+      <ul>
+        <li>牌をタップすると、黄色く浮き上がります。もう1枚、同じ絵柄の牌をタップすると消えます。</li>
+        <li><strong>動かせない牌</strong>は、少し暗く表示されます(設定で切り替えられます)。</li>
+        <li><strong>ヒント</strong>を押すと、いま消せる組が光ります。<strong>1つ戻す</strong>で、何回でも取り消せます。</li>
+        <li>消せる組がなくなったら、<strong>並べ直す</strong>で、残りの牌を並べ替えられます。並べ直したあとも、必ず最後まで消せる並びになります。</li>
+      </ul>
+
+      <h3>コツ</h3>
+      <ul>
+        <li>高く積まれた山の上のほうの牌から消すと、下の牌が出てきます。</li>
+        <li>同じ絵柄は4枚ずつあります。2組あるときは、下にある牌のほうを先に消すと、後が楽になります。</li>
+        <li>左右の端にある牌は、早めに消すと、横に動かせる牌が増えます。</li>
+      </ul>
+
+      <h3>よくある質問</h3>
+      <p><strong>途中でやめたら、どうなりますか?</strong><br>ご利用のブラウザの中に、進み具合が自動で保存されます。同じ端末とブラウザで開けば、続きから遊べます。</p>
+      <p><strong>必ずクリアできますか?</strong><br>はい。この上海は、最初の配牌から必ず最後まで消せるように作ってあります。行き詰まったら、1つ戻すか、並べ直してください。</p>
+    </section>

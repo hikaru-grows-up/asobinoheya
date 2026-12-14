@@ -36,6 +36,8 @@
 .gm-seg button.active { background: var(--surface); color: var(--brand-dark); box-shadow: var(--shadow); }
 
 .gm-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 8px; margin-top: 12px; }
+.gm-actions.four { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 720px) { .gm-actions.four { grid-template-columns: repeat(2, 1fr); } }
 .gm-actions button {
   min-height: 52px;
   border: 2px solid var(--line);
