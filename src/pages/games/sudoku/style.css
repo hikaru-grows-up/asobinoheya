@@ -9,7 +9,7 @@
 @media (min-width: 900px) {
   .sd-layout {
     max-width: none;
-    grid-template-columns: minmax(0, 600px) 340px;
+    grid-template-columns: min(600px, max(380px, calc(100vh - 240px))) 340px;
     grid-template-rows: repeat(6, auto) 1fr;
     grid-template-areas:
       "board levels"

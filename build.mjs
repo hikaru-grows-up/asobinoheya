@@ -3,6 +3,7 @@
 // 依存パッケージなし(Node.js だけで動く)。
 
 import { readFile, writeFile, mkdir, cp, readdir, rm } from 'node:fs/promises';
+import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -31,6 +32,14 @@ function parsePage(raw) {
   return { meta, body: m[2] };
 }
 
+function cardArt(g) {
+  try {
+    return readFileSync(path.join(root, 'src/assets/img/cards', g.id + '.svg'), 'utf8');
+  } catch {
+    return esc(g.emoji || '🎮');
+  }
+}
+
 function renderGameList() {
   if (games.length === 0) {
     return '<p class="empty">ゲームは準備中です。もうしばらくお待ちください。</p>';
@@ -40,7 +49,7 @@ function renderGameList() {
       const tags = (g.tags || []).map((t) => `<span class="tag">${esc(t)}</span>`).join('');
       return (
         `<li class="game-card"><a href="${esc(g.url)}">` +
-        `<span class="game-card__art" aria-hidden="true">${esc(g.emoji || '🎮')}</span>` +
+        `<span class="game-card__art" aria-hidden="true" style="background:${esc(g.color || '')}">${cardArt(g)}</span>` +
         `<span class="game-card__body"><strong>${esc(g.name)}</strong>` +
         `<span class="game-card__desc">${esc(g.description)}</span>` +
         `<span class="tags">${tags}</span></span>` +

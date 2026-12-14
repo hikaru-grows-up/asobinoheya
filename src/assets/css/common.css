@@ -46,6 +46,7 @@ button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
   font-weight: 800;
   letter-spacing: 0.02em;
   text-decoration: none;
+  white-space: nowrap;
 }
 .brand svg { width: 34px; height: 34px; flex: none; }
 .site-nav a {
@@ -93,8 +94,8 @@ button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
   grid-template-columns: 1.25fr 0.75fr;
   gap: 32px;
   align-items: center;
-  margin: 32px 0 48px;
-  padding: 44px;
+  margin: 20px 0 32px;
+  padding: 24px 36px;
   border: 1px solid #f3d6bd;
   border-radius: 28px;
   background: linear-gradient(135deg, #fff7ec 0%, #fde3cc 100%);
@@ -109,14 +110,14 @@ button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
   font-size: 0.9rem;
   font-weight: 800;
 }
-.hero h1 { margin: 0 0 14px; font-size: clamp(1.8rem, 4.4vw, 2.7rem); line-height: 1.35; }
-.hero p { margin: 0 0 24px; color: var(--ink-soft); }
+.hero h1 { margin: 0 0 10px; font-size: clamp(1.6rem, 3.6vw, 2.2rem); line-height: 1.35; }
+.hero p { margin: 0 0 16px; color: var(--ink-soft); }
 
 .hero__art {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 8px;
-  width: min(100%, 260px);
+  width: min(100%, 170px);
   margin-inline: auto;
   transform: rotate(3deg);
 }
@@ -166,6 +167,7 @@ button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
   background: var(--brand-soft);
   font-size: 3.6rem;
 }
+.game-card__art svg { width: 100%; height: 100%; }
 .game-card__body { display: flex; flex-direction: column; gap: 6px; padding: 18px 20px 8px; flex: 1; }
 .game-card__body strong { font-size: 1.25rem; }
 .game-card__desc { color: var(--ink-soft); font-size: 0.95rem; line-height: 1.6; }
@@ -175,7 +177,7 @@ button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
   border-radius: 999px;
   background: #efe7d6;
   color: var(--ink-soft);
-  font-size: 0.8rem;
+  font-size: 0.95rem;
   font-weight: 700;
 }
 .game-card__cta {
@@ -233,7 +235,10 @@ button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 /* ---------- スマホ ---------- */
 @media (max-width: 720px) {
   body { font-size: 16px; }
-  .hero { grid-template-columns: 1fr; padding: 28px 22px; margin-top: 20px; }
-  .hero__art { width: 180px; margin-top: 4px; }
+  .hero { grid-template-columns: 1fr; padding: 20px 20px; margin-top: 16px; }
+  .hero__art { display: none; }
   .features { grid-template-columns: 1fr; }
+  .site-header .container { flex-wrap: wrap; padding-block: 6px; }
+  .site-nav { display: flex; flex-wrap: wrap; margin-left: -10px; }
+  .site-nav a { padding: 8px 10px; font-size: 0.95rem; }
 }

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 130" aria-hidden="true">
+<path d="M72 50 L72 12 L208 12 L208 80" fill="none" stroke="#c2410c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 0"/>
+<g transform="translate(52 50)"><rect x="3" y="4" width="38" height="50" rx="6" fill="#2f7d4f"/><rect width="38" height="50" rx="6" fill="#fffdf6" stroke="#b9a98a"/><text x="19" y="35" text-anchor="middle" font-size="26" font-weight="800" fill="#c0392b" font-family="sans-serif">中</text></g>
+<g transform="translate(189 80)"><rect x="3" y="4" width="38" height="50" rx="6" fill="#2f7d4f"/><rect width="38" height="50" rx="6" fill="#fffdf6" stroke="#b9a98a"/><text x="19" y="35" text-anchor="middle" font-size="26" font-weight="800" fill="#c0392b" font-family="sans-serif">中</text></g>
+</svg>

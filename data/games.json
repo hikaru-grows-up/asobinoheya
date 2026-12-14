@@ -5,8 +5,12 @@
     "url": "/games/sudoku/",
     "description": "定番の数字パズル。やさしい・ふつう・むずかしいの3段階で、メモやヒントも使えます。",
     "emoji": "🔢",
-    "tags": ["無料", "登録不要", "スマホ対応"],
-    "published": true
+    "tags": [
+      "数字パズル",
+      "メモ・ヒントつき"
+    ],
+    "published": true,
+    "color": "#fde9d3"
   },
   {
     "id": "solitaire",
@@ -14,8 +18,12 @@
     "url": "/games/solitaire/",
     "description": "定番のトランプ1人遊び(クロンダイク)。タップで自動移動、ヒントや1つ戻すも使えます。",
     "emoji": "🃏",
-    "tags": ["無料", "登録不要", "スマホ対応"],
-    "published": true
+    "tags": [
+      "トランプ",
+      "ヒントつき"
+    ],
+    "published": true,
+    "color": "#dcefe0"
   },
   {
     "id": "spider",
@@ -23,8 +31,12 @@
     "url": "/games/spider/",
     "description": "104枚で遊ぶ人気のトランプ1人遊び。1色・2色・4色で、むずかしさを選べます。",
     "emoji": "🕷️",
-    "tags": ["無料", "登録不要", "スマホ対応"],
-    "published": true
+    "tags": [
+      "トランプ",
+      "1色〜4色"
+    ],
+    "published": true,
+    "color": "#d9ead3"
   },
   {
     "id": "shanghai",
@@ -32,8 +44,12 @@
     "url": "/games/shanghai/",
     "description": "同じ麻雀牌を2枚ずつ消していく定番パズル。必ず最後まで消せる配牌です。",
     "emoji": "🀄",
-    "tags": ["無料", "登録不要", "スマホ対応"],
-    "published": true
+    "tags": [
+      "麻雀牌",
+      "必ず解ける"
+    ],
+    "published": true,
+    "color": "#e3ecd2"
   },
   {
     "id": "sichuan",
@@ -41,8 +57,12 @@
     "url": "/games/sichuan/",
     "description": "同じ麻雀牌を、曲がり角2回以内の線でつないで消すパズル。3段階の難易度。",
     "emoji": "🀇",
-    "tags": ["無料", "登録不要", "スマホ対応"],
-    "published": true
+    "tags": [
+      "麻雀牌",
+      "線でつなぐ"
+    ],
+    "published": true,
+    "color": "#f5e6c8"
   },
   {
     "id": "crossword",
@@ -50,7 +70,11 @@
     "url": "/games/crossword/",
     "description": "カギを読んで、ひらがなを入れていく定番パズル。毎回ちがう問題で、3段階の難易度。",
     "emoji": "🔤",
-    "tags": ["無料", "登録不要", "スマホ対応"],
-    "published": true
+    "tags": [
+      "言葉あそび",
+      "ひらがな"
+    ],
+    "published": true,
+    "color": "#dce8f7"
   }
 ]
