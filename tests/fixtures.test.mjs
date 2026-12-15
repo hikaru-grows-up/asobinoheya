@@ -211,6 +211,20 @@ for (const [id, moves, sec, best, want] of [['MM-F2', 5, 30, { moves: 6, sec: 60
   check(c.n === 4 && c.hands.flat().filter(BB.isJoker).length === 1 && c.hands.every((h) => BB.discardPairs(h).pairs.length === 0), 'BB-F3: ババは1枚で、各手札にペアなし');
   const r3 = BB.draw(c, 0);
   check(r3.paired && r3.state.finished.join() === '1' && r3.state.turn === 2, 'BB-F3: ♦9を引くとペア、たろうがあがり、次ははなこ');
+  // どんな引き方でも、必ず終局する(固定の配りが不正でないこと)
+  let stuck = 0;
+  for (let seed = 1; seed <= 200; seed++) {
+    let v = seed;
+    let s = r3.state;
+    for (let k = 0; k < 500 && !BB.isOver(s); k++) {
+      v = (Math.imul(v, 1664525) + 1013904223) >>> 0;
+      const from = BB.target(s, s.turn);
+      const r = BB.draw(s, Math.floor((v / 4294967296) * s.hands[from].length));
+      s = r.state;
+    }
+    if (!BB.isOver(s)) stuck++;
+  }
+  check(stuck === 0, 'BB-F3: 200通りの引き方すべてで終局する(未終局 ' + stuck + ')');
 }
 console.log(failed ? `失敗 ${failed}` : '試験用の固定盤面: すべて合格');
 process.exit(failed ? 1 : 0);
