@@ -1,0 +1,72 @@
+---
+title: ババ抜きを無料でオンラインで遊ぶ
+description: 登録不要・無料で遊べるババ抜き。コンピューターと対戦できます。2人・3人・4人で遊べて、手札をまぜることもできます。ルール説明つき。スマホでもパソコンでも遊べます。
+---
+    <link rel="stylesheet" href="/assets/css/cardgame.css">
+    <link rel="stylesheet" href="/games/babanuki/style.css">
+
+    <nav class="crumbs" aria-label="現在の場所"><a href="/">トップ</a><span>›</span><span>ババ抜き</span></nav>
+    <h1 class="page-title">ババ抜き</h1>
+    <p class="lead">トランプの定番ゲーム。となりの人のカードを1枚ずつ引いて、同じ数字のペアを捨てていきます。ババ(ジョーカー)を最後まで持っていた人が負けです。登録なし・無料で、途中から続きも遊べます。</p>
+
+    <div class="gm-wrap" style="max-width: 640px">
+      <div class="gm-top">
+        <div class="gm-stats">
+          <div class="stat"><span class="k">あなたの手札</span><span class="v" id="st-mine">0</span></div>
+        </div>
+        <div class="gm-seg" role="group" aria-label="人数">
+          <button type="button" data-level="2">2人</button>
+          <button type="button" data-level="3">3人</button>
+          <button type="button" data-level="4">4人</button>
+        </div>
+      </div>
+
+      <div class="bb-table">
+        <div class="bb-opps" id="opps"></div>
+        <p class="bb-log" id="log" role="status" aria-live="polite"></p>
+        <div class="bb-me">
+          <div class="bb-label">あなたの手札</div>
+          <div class="bb-fan" id="hand"></div>
+        </div>
+      </div>
+
+      <div class="gm-actions">
+        <button type="button" id="btn-shuffle">手札をまぜる</button>
+        <button type="button" id="btn-new">新しいゲーム</button>
+      </div>
+      <div class="gm-message" id="msg" hidden></div>
+    </div>
+
+    <noscript><p class="empty">このゲームを遊ぶには、JavaScriptを有効にしてください。</p></noscript>
+    <script type="module" src="/games/babanuki/game.js"></script>
+
+    <section class="howto">
+      <h2>ババ抜きの遊び方</h2>
+      <p>52枚のトランプに、ババ(ジョーカー)1枚を加えた53枚を、全員に配ります。<strong>同じ数字のカード2枚(ペア)を捨てて</strong>、手札をなくした人から「あがり」です。最後まで、ババを持っていた人が負けになります。</p>
+
+      <h3>基本のルール</h3>
+      <ul>
+        <li>最初に、手札にある同じ数字のペアを、すべて捨てます(自動で行われます)。</li>
+        <li>順番に、<strong>となりの人の手札から、1枚を引きます</strong>。あなたは、「ここから引く」と表示された相手のカードを選びます。</li>
+        <li>引いたカードが、手札のカードと同じ数字なら、ペアとして2枚を捨てます。ペアにならなければ、手札に加えます。</li>
+        <li>手札がなくなった人は、あがりです。最後に、ババだけが残った人の負けです。</li>
+      </ul>
+
+      <h3>操作のしかた</h3>
+      <ul>
+        <li>あなたの番になったら、「ここから引く」と表示された相手の、裏向きのカードを1枚タップ(クリック)します。</li>
+        <li><strong>手札をまぜる</strong>を押すと、あなたの手札の並びが入れかわります。ババの場所を、相手にさとられにくくなります。</li>
+        <li>人数は、2人・3人・4人から選べます。変えると、新しいゲームが始まります。</li>
+      </ul>
+
+      <h3>コツ</h3>
+      <ul>
+        <li>ババを引いてしまったら、<strong>手札をまぜて</strong>、場所を変えておきましょう。</li>
+        <li>引くカードは、どれが当たりかは運ですが、相手の手札が少ないときは、残りのカードが何かを考えると、見当がつきます。</li>
+        <li>ババを引いても、あわてないこと。次の人に引かせれば、手放せます。</li>
+      </ul>
+
+      <h3>よくある質問</h3>
+      <p><strong>途中でやめたら、どうなりますか?</strong><br>ご利用のブラウザの中に、進み具合が自動で保存されます。同じ端末とブラウザで開けば、続きから遊べます。</p>
+      <p><strong>コンピューターは、ババの場所がわかりますか?</strong><br>いいえ。コンピューターも、あなたの手札を見ずに、ランダムに引きます。ズルはしません。</p>
+    </section>

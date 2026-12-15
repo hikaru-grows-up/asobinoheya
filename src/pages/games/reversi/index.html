@@ -1,0 +1,69 @@
+---
+title: リバーシ(白黒ゲーム)を無料でオンラインで遊ぶ
+description: 登録不要・無料で遊べるリバーシ(石をはさんでひっくり返す白黒ゲーム)。コンピューターと対戦できます。よわい・ふつう・つよいの3段階。置ける場所の表示、1つ戻すもでき、初心者でも安心。スマホでもパソコンでも遊べます。
+---
+    <link rel="stylesheet" href="/assets/css/cardgame.css">
+    <link rel="stylesheet" href="/games/reversi/style.css">
+
+    <nav class="crumbs" aria-label="現在の場所"><a href="/">トップ</a><span>›</span><span>リバーシ</span></nav>
+    <h1 class="page-title">リバーシ</h1>
+    <p class="lead">コンピューターと対戦する、定番の白黒ゲーム(オセロのように遊べます)。あなたは黒で、先に打ちます。置ける場所の表示や、1つ戻すも使えます。登録なし・無料で、途中から続きも遊べます。</p>
+
+    <div class="gm-wrap" style="max-width: 520px">
+      <div class="gm-top">
+        <div class="gm-stats">
+          <div class="stat"><span class="k">あなた(黒)</span><span class="v" id="st-black">2</span></div>
+          <div class="stat"><span class="k">コンピューター(白)</span><span class="v" id="st-white">2</span></div>
+        </div>
+        <div class="gm-seg" role="group" aria-label="つよさ">
+          <button type="button" data-level="easy">よわい</button>
+          <button type="button" data-level="normal">ふつう</button>
+          <button type="button" data-level="hard">つよい</button>
+        </div>
+      </div>
+
+      <p class="oth-turn" id="turn" role="status" aria-live="polite"></p>
+      <div id="board" class="oth-board" tabindex="0" role="grid" aria-label="リバーシの盤面。矢印キーで選んで、EnterかSpaceで置きます"></div>
+
+      <div class="gm-actions">
+        <button type="button" id="btn-undo">1つ戻す</button>
+        <button type="button" id="btn-hint" class="on" aria-pressed="true">置ける場所を見せる</button>
+        <button type="button" id="btn-new">新しいゲーム</button>
+      </div>
+      <div class="gm-message" id="msg" hidden></div>
+    </div>
+
+    <noscript><p class="empty">このゲームを遊ぶには、JavaScriptを有効にしてください。</p></noscript>
+    <script type="module" src="/games/reversi/game.js"></script>
+
+    <section class="howto">
+      <h2>リバーシの遊び方</h2>
+      <p>8×8の盤面に、黒と白の石を交互に置いていき、<strong>最後に自分の色の石が多いほうが勝ち</strong>になるゲームです。このページでは、あなたが黒、コンピューターが白です。</p>
+
+      <h3>基本のルール</h3>
+      <ul>
+        <li>石は、<strong>相手の石をはさめるマス</strong>にだけ置けます。自分の石と自分の石で、相手の石をたて・よこ・ななめにはさむと、はさんだ石がすべて、自分の色にひっくり返ります。</li>
+        <li>置ける場所がないときは、<strong>パス</strong>(順番をとばす)になります。パスは、自動で行われます。</li>
+        <li>両方とも置けなくなったら、ゲーム終了です。石の数が多いほうの勝ちで、同数なら引き分けです。</li>
+      </ul>
+
+      <h3>操作のしかた</h3>
+      <ul>
+        <li>置きたいマスを、タップ(クリック)します。「置ける場所を見せる」をオンにすると、置けるマスに小さな点が出ます。</li>
+        <li>パソコンでは、盤面を選んだあと、矢印キーでマスを動かし、EnterキーかSpaceキーで置けます。</li>
+        <li><strong>1つ戻す</strong>で、あなたの1手前(コンピューターの返しも含めて)に戻れます。</li>
+        <li>コンピューターの強さは、「よわい」「ふつう」「つよい」から選べます。強さを変えると、新しいゲームが始まります。</li>
+      </ul>
+
+      <h3>コツ</h3>
+      <ul>
+        <li><strong>四隅</strong>は、いちばん大事なマスです。いちど取った角の石は、ひっくり返されません。</li>
+        <li>四隅のとなりのマスには、なるべく置かないようにしましょう。相手に角を取られやすくなります。</li>
+        <li>序盤は、石を取りすぎないのがコツです。置ける場所が増えるように、控えめに進めましょう。</li>
+        <li>相手の置ける場所を、少なくするように打つと、有利になります。</li>
+      </ul>
+
+      <h3>よくある質問</h3>
+      <p><strong>途中でやめたら、どうなりますか?</strong><br>ご利用のブラウザの中に、進み具合が自動で保存されます。同じ端末とブラウザで開けば、続きから遊べます。</p>
+      <p><strong>オセロと同じですか?</strong><br>石をはさんでひっくり返すルールは、「オセロ」とほぼ同じです。このゲームでは、一般的な呼び名の「リバーシ」という名前を使っています。</p>
+    </section>

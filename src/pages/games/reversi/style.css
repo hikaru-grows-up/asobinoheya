@@ -1,0 +1,56 @@
+/* リバーシ専用のデザイン */
+.oth-turn {
+  min-height: 1.6em;
+  margin: 0 0 8px;
+  text-align: center;
+  font-weight: 800;
+  color: var(--ink);
+}
+.oth-board {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  grid-template-rows: repeat(8, minmax(0, 1fr));
+  gap: 1px;
+  width: 100%;
+  max-width: min(480px, max(280px, calc(100vh - 360px)));
+  aspect-ratio: 1;
+  margin: 0 auto;
+  padding: 3px;
+  box-sizing: border-box;
+  border-radius: 12px;
+  background: #0f4a33;
+  box-shadow: var(--shadow);
+  user-select: none;
+  -webkit-user-select: none;
+  outline-offset: 3px;
+}
+.oth-cell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #1f7a52;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.oth-board:focus .oth-cell.cursor { outline: 3px solid #ffd36b; outline-offset: -3px; z-index: 1; } /* 枠は、盤面にフォーカスがあるときだけ */
+.oth-cell .disc {
+  width: 80%;
+  height: 80%;
+  border-radius: 50%;
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.45);
+  transition: background-color 0.2s;
+}
+.oth-cell.b .disc { background: #1c1c1c; }
+.oth-cell.w .disc { background: #f6f6f0; }
+.oth-cell.last .disc { box-shadow: 0 0 0 3px #ffd36b, 0 2px 3px rgba(0, 0, 0, 0.45); }
+.oth-cell.ok::after {
+  content: "";
+  width: 22%;
+  height: 22%;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+}
+.oth-cell.ok { cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .oth-cell .disc { transition: none; } }

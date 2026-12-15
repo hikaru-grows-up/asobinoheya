@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 130" aria-hidden="true">
+<g transform="translate(78 34) rotate(-20)"><rect width="52" height="74" rx="6" fill="#fff" stroke="#9a9a9a"/><text x="7" y="20" font-size="17" font-weight="800" fill="#222" font-family="sans-serif">7</text><text x="26" y="56" text-anchor="middle" font-size="28" fill="#222" font-family="sans-serif">♠</text></g>
+<g transform="translate(106 24) rotate(-7)"><rect width="52" height="74" rx="6" fill="#fff" stroke="#9a9a9a"/><text x="7" y="20" font-size="17" font-weight="800" fill="#c81e1e" font-family="sans-serif">7</text><text x="26" y="56" text-anchor="middle" font-size="28" fill="#c81e1e" font-family="sans-serif">♥</text></g>
+<g transform="translate(138 22) rotate(6)"><rect width="52" height="74" rx="6" fill="#fff" stroke="#9a9a9a"/><text x="26" y="30" text-anchor="middle" font-size="13" font-weight="800" fill="#6d28d9" font-family="sans-serif">JOKER</text><text x="26" y="58" text-anchor="middle" font-size="26" font-family="sans-serif">🃏</text></g>
+<g transform="translate(170 34) rotate(19)"><rect width="52" height="74" rx="6" fill="#fff" stroke="#9a9a9a"/><text x="7" y="20" font-size="17" font-weight="800" fill="#c81e1e" font-family="sans-serif">K</text><text x="26" y="56" text-anchor="middle" font-size="28" fill="#c81e1e" font-family="sans-serif">♦</text></g>
+</svg>

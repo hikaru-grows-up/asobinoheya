@@ -1,0 +1,66 @@
+/* 2048専用のデザイン */
+.g48-board {
+  --n: 4;
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--n), minmax(0, 1fr));
+  gap: 2.4%;
+  padding: 2.4%;
+  width: 100%;
+  max-width: min(440px, max(280px, calc(100vh - 360px)));
+  aspect-ratio: 1;
+  margin: 0 auto;
+  box-sizing: border-box;
+  border-radius: 14px;
+  background: #b8a98f;
+  box-shadow: var(--shadow);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  outline-offset: 3px;
+}
+.g48-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.28);
+  color: #4b3f2f;
+  font-size: 9cqw;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.g48-cell.v2 { background: #f2ead8; }
+.g48-cell.v4 { background: #efdfb8; }
+.g48-cell.v8 { background: #f4b06f; color: #fff; }
+.g48-cell.v16 { background: #f2905a; color: #fff; }
+.g48-cell.v32 { background: #ef7458; color: #fff; }
+.g48-cell.v64 { background: #e9523a; color: #fff; }
+.g48-cell.v128 { background: #ecc95a; color: #fff; font-size: 7.6cqw; }
+.g48-cell.v256 { background: #e9c443; color: #fff; font-size: 7.6cqw; }
+.g48-cell.v512 { background: #e5bc2b; color: #fff; font-size: 7.6cqw; }
+.g48-cell.v1024 { background: #e2b411; color: #fff; font-size: 6.2cqw; }
+.g48-cell.v2048 { background: #d99a00; color: #fff; font-size: 6.2cqw; box-shadow: 0 0 0 3px #fff3b0 inset; }
+.g48-cell.big { background: #3f3a33; color: #fff; font-size: 5.6cqw; }
+.g48-cell.pop { animation: g48pop 0.16s ease-out; }
+@keyframes g48pop { 0% { transform: scale(0.6); } 100% { transform: scale(1); } }
+.g48-pad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  max-width: 440px;
+  margin: 14px auto 0;
+}
+.g48-pad button {
+  min-height: 44px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 1.3rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.g48-pad button:hover { border-color: var(--brand); }
+@media (prefers-reduced-motion: reduce) { .g48-cell.pop { animation: none; } }

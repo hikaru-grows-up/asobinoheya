@@ -115,5 +115,44 @@
     ],
     "color": "#dff1ec",
     "published": true
+  },
+  {
+    "id": "2048",
+    "name": "2048",
+    "url": "/games/2048/",
+    "description": "同じ数字のタイルを合わせて、2048を目指す数字パズル。スワイプで動かせて、1つ戻すもできます。",
+    "emoji": "🔟",
+    "tags": [
+      "数字パズル",
+      "1つ戻す"
+    ],
+    "published": true,
+    "color": "#fbe9c6"
+  },
+  {
+    "id": "reversi",
+    "name": "リバーシ",
+    "url": "/games/reversi/",
+    "description": "コンピューターと対戦する白黒ゲーム。つよさは3段階。置ける場所の表示や、1つ戻すも使えます。",
+    "emoji": "⚫",
+    "tags": [
+      "対戦",
+      "3段階"
+    ],
+    "published": true,
+    "color": "#d5ebe0"
+  },
+  {
+    "id": "babanuki",
+    "name": "ババ抜き",
+    "url": "/games/babanuki/",
+    "description": "トランプの定番、ババ抜き。コンピューターと、2人・3人・4人で遊べます。",
+    "emoji": "🃏",
+    "tags": [
+      "トランプ",
+      "2〜4人"
+    ],
+    "published": true,
+    "color": "#e4dcf2"
   }
 ]

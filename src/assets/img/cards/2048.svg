@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 130" aria-hidden="true">
+<rect x="52" y="8" width="176" height="114" rx="10" fill="#b8a98f"/>
+<rect x="60" y="14" width="38" height="46" rx="7" fill="#f2ead8"/><text x="79" y="43" text-anchor="middle" font-size="17" font-weight="800" fill="#4b3f2f" font-family="sans-serif">2</text>
+<rect x="102" y="14" width="38" height="46" rx="7" fill="#efdfb8"/><text x="121" y="43" text-anchor="middle" font-size="17" font-weight="800" fill="#4b3f2f" font-family="sans-serif">4</text>
+<rect x="144" y="14" width="38" height="46" rx="7" fill="#f4b06f"/><text x="163" y="43" text-anchor="middle" font-size="17" font-weight="800" fill="#fff" font-family="sans-serif">8</text>
+<rect x="186" y="14" width="38" height="46" rx="7" fill="#f2905a"/><text x="205" y="43" text-anchor="middle" font-size="17" font-weight="800" fill="#fff" font-family="sans-serif">16</text>
+<rect x="60" y="66" width="38" height="46" rx="7" fill="rgba(255,255,255,.28)"/>
+<rect x="102" y="66" width="38" height="46" rx="7" fill="#ef7458"/><text x="121" y="95" text-anchor="middle" font-size="17" font-weight="800" fill="#fff" font-family="sans-serif">32</text>
+<rect x="144" y="66" width="38" height="46" rx="7" fill="#e9523a"/><text x="163" y="95" text-anchor="middle" font-size="17" font-weight="800" fill="#fff" font-family="sans-serif">64</text>
+<rect x="186" y="66" width="38" height="46" rx="7" fill="#ecc95a"/><text x="205" y="95" text-anchor="middle" font-size="14" font-weight="800" fill="#fff" font-family="sans-serif">128</text>
+</svg>

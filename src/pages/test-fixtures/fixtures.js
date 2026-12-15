@@ -12,6 +12,9 @@ import * as CW from '../games/crossword/engine.js';
 import * as MM from '../games/memory/engine.js';
 import * as SL from '../games/slide/engine.js';
 import * as WS from '../games/wordsearch/engine.js';
+import * as G48 from '../games/2048/engine.js';
+import * as RV from '../games/reversi/engine.js';
+import * as BB from '../games/babanuki/engine.js';
 
 const K = (g) => 'asobinoheya.' + g + '.v1';
 const card = (s, r, up = true) => ({ s, r, up });
@@ -200,6 +203,37 @@ function wordsearch() {
   return { [K('wordsearch')]: { puz, found, level: 'easy', sec: 0 }, left: puz.words[puz.words.length - 1].w };
 }
 
+// ---- 2048 ----
+// board は左上から右へ。best は、この盤面を開いたときの「ベスト」。
+function g2048(board, o = {}) {
+  return { [K('2048')]: { board, score: o.score ?? 0, best: o.best ?? 0, history: [], won: !!o.won } };
+}
+const sparse = (pairs) => {
+  const b = new Array(16).fill(0);
+  pairs.forEach(([i, v]) => (b[i] = v));
+  return b;
+};
+
+// ---- リバーシ ----
+// 盤面を、文字(. 空き / b 黒=あなた / w 白=CPU)の8行で書く。
+function reversi(rows, turn = RV.BLACK, level = 'normal') {
+  const board = rows.join('').split('').map((ch) => (ch === 'b' ? RV.BLACK : ch === 'w' ? RV.WHITE : RV.EMPTY));
+  return { [K('reversi')]: { level, board, turn, history: [], last: -1, hint: true, note: '' } };
+}
+
+function reversiCpuTurn() {
+  const b = RV.place(RV.newBoard(), 19, RV.BLACK);
+  return { [K('reversi')]: { level: 'normal', board: b, turn: RV.WHITE, history: [RV.newBoard()], last: 19, hint: true, note: '' } };
+}
+
+// ---- ババ抜き ----
+const C = (s, r) => ({ s, r });
+const JK = () => ({ s: 'j', r: 0 });
+function babanuki(hands) {
+  const n = hands.length;
+  return { [K('babanuki')]: { n, st: { n, hands, finished: [], turn: 0 }, log: ['(試験用の配りです)'] } };
+}
+
 export const FIXTURES = [
   { id: 'SD-F1', game: 'sudoku', url: '/games/sudoku/', title: '数独:残り1マス(正解を入れるとクリア)', build: () => sudoku(false) },
   { id: 'SD-F2', game: 'sudoku', url: '/games/sudoku/', title: '数独:まちがった数字で全マスが埋まっている', build: () => sudoku(true) },
@@ -230,5 +264,21 @@ export const FIXTURES = [
   { id: 'SL-F1', game: 'slide', url: '/games/slide/', title: '15パズル(3×3):あと1手でクリア', build: slide },
   { id: 'WS-F1', game: 'wordsearch', url: '/games/wordsearch/', title: 'ワードサーチ:あと1語(最後の言葉を見つけるとクリア)', build: wordsearch },
 ];
+
+FIXTURES.push(
+  { id: 'G48-F1', game: '2048', url: '/games/2048/', title: '2048:左へ動かすと 1024+1024=2048 ができる(クリア表示)', build: () => g2048(sparse([[0, 1024], [1, 1024], [10, 2]]), { score: 9000, best: 9500 }) },
+  { id: 'G48-F2', game: '2048', url: '/games/2048/', title: '2048:もう動かせない(ゲームオーバー表示)', build: () => g2048([2, 4, 2, 4, 4, 2, 4, 2, 2, 4, 2, 4, 4, 2, 4, 2], { score: 1234, best: 5000 }) },
+  { id: 'G48-F3', game: '2048', url: '/games/2048/', title: '2048:大きな数字の表示(4096・8192・16384。2048達成済み)', build: () => g2048(sparse([[0, 16384], [1, 8192], [2, 4096], [3, 2048], [4, 1024], [5, 512], [6, 256], [7, 128], [8, 64], [9, 32], [10, 16], [11, 8], [12, 4], [13, 2]]), { score: 99999, best: 99999, won: true }) },
+  { id: 'G48-F4', game: '2048', url: '/games/2048/', title: '2048:合体のルール確認(左へ動かすと、合計スコアが40点)', build: () => g2048([2, 2, 2, 2, 4, 2, 2, 0, 2, 0, 0, 2, 4, 4, 8, 8]) },
+  { id: 'G48-F5', game: '2048', url: '/games/2048/', title: '2048:タイルが左上の1枚だけ(左・上へは動かない、右・下へは動く)', build: () => g2048(sparse([[0, 2]])) },
+  { id: 'RV-F1', game: 'reversi', url: '/games/reversi/', title: 'リバーシ:あなた(黒)は置ける場所がなくパス。コンピューターが打って終局', build: () => reversi(['wwb.....', '........', '........', '........', '........', '........', '........', '........']) },
+  { id: 'RV-F2', game: 'reversi', url: '/games/reversi/', title: 'リバーシ:最後の1手(右下の角に置くと終局。黒61対白3)', build: () => reversi(['wwbbbbbb', 'wbbbbbbb', 'bbbbbbbb', 'bbbbbbbb', 'bbbbbbbb', 'bbbbbbbb', 'bbbbbbbb', 'bbbbbbw.']) },
+  { id: 'RV-F3', game: 'reversi', url: '/games/reversi/', title: 'リバーシ:あなたが3列目へ置くと、コンピューターは置ける場所がなくパス。続けて、あなたが6列目へ置くと終局', build: () => reversi(['bbw.w...', '........', '........', '........', '........', '........', '........', '........']) },
+  { id: 'RV-F4', game: 'reversi', url: '/games/reversi/', title: 'リバーシ:どちらも置けない(黒1・白1の引き分けで終局)', build: () => reversi(['b.......', '........', '........', '........', '........', '........', '........', '.......w']) },
+  { id: 'RV-F5', game: 'reversi', url: '/games/reversi/', title: 'リバーシ:あなたが打ったあと、コンピューター(白)の番から始まる', build: reversiCpuTurn },
+  { id: 'BB-F1', game: 'babanuki', url: '/games/babanuki/', title: 'ババ抜き(3人):たろうの♦3を引くとペアで、あなたとたろうがあがる(はなこの負け)', build: () => babanuki([[C('s', 3)], [C('d', 3)], [JK()]]) },
+  { id: 'BB-F2', game: 'babanuki', url: '/games/babanuki/', title: 'ババ抜き(2人):相手の手札はババ1枚だけ。引くと、あなたの負けが決まる', build: () => babanuki([[C('s', 3), C('h', 9)], [JK()]]) },
+  { id: 'BB-F3', game: 'babanuki', url: '/games/babanuki/', title: 'ババ抜き(4人):終盤(あなた♠5♥9・たろう♦9・はなこ♣5とババ・じろう♠Q♥2)。♦9を引くとペア', build: () => babanuki([[C('s', 5), C('h', 9)], [C('d', 9)], [C('c', 5), JK()], [C('s', 12), C('h', 2)]]) },
+);
 
 export const SC_TEST_CASES = SC_CASES;

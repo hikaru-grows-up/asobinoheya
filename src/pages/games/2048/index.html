@@ -1,0 +1,70 @@
+---
+title: 2048を無料でオンラインで遊ぶ
+description: 登録不要・無料で遊べる2048。同じ数字のタイルをぶつけて合わせ、2048のタイルを目指す数字パズルです。スワイプや矢印キーで操作。1つ戻すもできます。スマホでもパソコンでも遊べます。
+---
+    <link rel="stylesheet" href="/assets/css/cardgame.css">
+    <link rel="stylesheet" href="/games/2048/style.css">
+
+    <nav class="crumbs" aria-label="現在の場所"><a href="/">トップ</a><span>›</span><span>2048</span></nav>
+    <h1 class="page-title">2048</h1>
+    <p class="lead">同じ数字のタイルをぶつけて合わせ、「2048」のタイルを目指す数字パズル。スワイプや矢印キーで動かします。登録なし・無料で、途中から続きも遊べます。</p>
+
+    <div class="gm-wrap" style="max-width: 460px">
+      <div class="gm-top">
+        <div class="gm-stats">
+          <div class="stat"><span class="k">スコア</span><span class="v" id="st-score">0</span></div>
+          <div class="stat"><span class="k">ベスト</span><span class="v" id="st-best">0</span></div>
+        </div>
+      </div>
+
+      <div id="board" class="g48-board" tabindex="0" role="group" aria-label="2048の盤面。矢印キーやスワイプで動かします"></div>
+
+      <div class="g48-pad" role="group" aria-label="動かす向き">
+        <button type="button" data-dir="left" aria-label="左へ動かす">←</button>
+        <button type="button" data-dir="up" aria-label="上へ動かす">↑</button>
+        <button type="button" data-dir="down" aria-label="下へ動かす">↓</button>
+        <button type="button" data-dir="right" aria-label="右へ動かす">→</button>
+      </div>
+
+      <div class="gm-actions">
+        <button type="button" id="btn-undo">1つ戻す</button>
+        <button type="button" id="btn-new">新しいゲーム</button>
+      </div>
+      <div class="gm-message" id="msg" hidden></div>
+    </div>
+
+    <noscript><p class="empty">このゲームを遊ぶには、JavaScriptを有効にしてください。</p></noscript>
+    <script type="module" src="/games/2048/game.js"></script>
+
+    <section class="howto">
+      <h2>2048の遊び方</h2>
+      <p>4×4のマスに並んだ数字のタイルを、上下左右に動かして、<strong>同じ数字どうしを合わせ</strong>ていくパズルです。合わせると数字が2倍になり、<strong>「2048」のタイル</strong>ができたらクリアです。</p>
+
+      <h3>基本のルール</h3>
+      <ul>
+        <li>盤面をスワイプ(パソコンでは、矢印キー)すると、すべてのタイルが、その向きの端まですべります。</li>
+        <li>同じ数字のタイルがぶつかると、1つに合わさって、2倍の数字になります(2+2=4、4+4=8…)。合わさったときの数字が、スコアに加わります。</li>
+        <li>動かすたびに、空いているマスに、新しいタイル(2か4)が1つ出ます。</li>
+        <li>動かせる手がなくなったら、ゲームオーバーです。「新しいゲーム」で、やり直せます。</li>
+        <li>2048ができても、そのまま続けて、さらに大きな数字を目指せます。</li>
+      </ul>
+
+      <h3>操作のしかた</h3>
+      <ul>
+        <li>スマホでは、盤面の上で指をすべらせます。盤面の下の矢印ボタンでも動かせます。</li>
+        <li>パソコンでは、矢印キー、または矢印ボタンで動かします。</li>
+        <li><strong>1つ戻す</strong>で、前の状態に戻せます(何回でも)。</li>
+      </ul>
+
+      <h3>コツ</h3>
+      <ul>
+        <li>いちばん大きなタイルを、<strong>四隅のどれか</strong>に置いておきましょう。大きなタイルが真ん中にくると、動かしにくくなります。</li>
+        <li>むやみに4方向へ動かさず、2〜3方向(たとえば、下と左だけ)を中心にすると、盤面が乱れにくくなります。</li>
+        <li>大きい順にタイルが1列に並ぶと、順番に合わさっていくので、有利です。</li>
+        <li>空きマスを、できるだけ多く残すことを意識しましょう。</li>
+      </ul>
+
+      <h3>よくある質問</h3>
+      <p><strong>途中でやめたら、どうなりますか?</strong><br>ご利用のブラウザの中に、進み具合とベストスコアが自動で保存されます。同じ端末とブラウザで開けば、続きから遊べます。</p>
+      <p><strong>必ずクリアできますか?</strong><br>運の要素があるので、必ずとは言えません。ただし、コツを意識すると、クリアしやすくなります。</p>
+    </section>

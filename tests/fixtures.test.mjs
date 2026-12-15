@@ -7,6 +7,9 @@ import * as SC from '../src/pages/games/sichuan/engine.js';
 import * as CW from '../src/pages/games/crossword/engine.js';
 import * as MM from '../src/pages/games/memory/engine.js';
 import * as SL from '../src/pages/games/slide/engine.js';
+import * as G48 from '../src/pages/games/2048/engine.js';
+import * as RV from '../src/pages/games/reversi/engine.js';
+import * as BB from '../src/pages/games/babanuki/engine.js';
 
 let failed = 0;
 const check = (c, m) => { if (!c) { failed++; console.error('NG: ' + m); } };
@@ -147,6 +150,67 @@ for (const [id, moves, sec, best, want] of [['MM-F2', 5, 30, { moves: 6, sec: 60
 {
   const o = F('WS-F1'); const st = val(o);
   check(st.found.length === st.puz.words.length - 1, 'WS-F1: 残り1語');
+}
+// 2048
+{
+  const a = val(F('G48-F1'));
+  const r = G48.move(a.board, 'left');
+  check(r.moved && r.board[0] === 2048 && G48.hasGoal(r.board), 'G48-F1: 左へ動かすと2048ができる');
+  check(!a.won && a.best === 9500, 'G48-F1: ベストと、まだ達成していない状態');
+  const b = val(F('G48-F2'));
+  check(!G48.canMove(b.board) && b.board.every((v) => v), 'G48-F2: もう動かせない');
+  const c = val(F('G48-F3'));
+  check(c.won && G48.maxTile(c.board) === 16384 && c.board.length === 16, 'G48-F3: 大きな数字');
+  check(a.best === 9500 && G48.move(a.board, 'left').score + a.score > a.best, 'G48-F1: 動かすとベスト(9500)を超える');
+  const d = val(F('G48-F4'));
+  const rd = G48.move(d.board, 'left');
+  check(rd.score === 40 && rd.board.slice(0, 4).join() === '4,4,0,0' && rd.board.slice(4, 8).join() === '4,4,0,0' && rd.board.slice(8, 12).join() === '4,0,0,0' && rd.board.slice(12).join() === '8,16,0,0', 'G48-F4: 左へ動かすと40点で、連鎖して合わさらない');
+  const e = val(F('G48-F5'));
+  check(!G48.move(e.board, 'left').moved && !G48.move(e.board, 'up').moved && G48.move(e.board, 'right').moved && G48.move(e.board, 'down').moved, 'G48-F5: 左・上は動かず、右・下は動く');
+  for (const id of ['G48-F1', 'G48-F2', 'G48-F3', 'G48-F4', 'G48-F5']) {
+    const s = val(F(id));
+    check(s.board.every((v) => v === 0 || (v & (v - 1)) === 0), `${id}: 2のべき乗だけ`);
+  }
+}
+// リバーシ
+{
+  const a = val(F('RV-F1'));
+  check(a.board.length === 64 && a.turn === RV.BLACK, 'RV-F1: 黒の番');
+  check(!RV.hasMove(a.board, RV.BLACK) && RV.hasMove(a.board, RV.WHITE), 'RV-F1: 黒は置けず、白は置ける(パス→白が打つ)');
+  const w = RV.place(a.board, RV.cpuMove(a.board, RV.WHITE, 'easy'), RV.WHITE);
+  check(RV.isOver(w) && RV.winner(w) === RV.WHITE, 'RV-F1: 白が打つと終局(白の勝ち)');
+  const b = val(F('RV-F2'));
+  const lm = RV.legalMoves(b.board, RV.BLACK);
+  check(lm.length === 1 && lm[0].index === 63 && lm[0].flips.join() === '62', 'RV-F2: 黒が置けるのは右下の角だけ(1枚返る)');
+  const e = RV.place(b.board, 63, RV.BLACK);
+  const cnt = RV.count(e);
+  check(RV.isOver(e) && cnt.black === 61 && cnt.white === 3 && RV.winner(e) === RV.BLACK, 'RV-F2: 置くと終局、黒61対白3');
+}
+{
+  const c = val(F('RV-F3'));
+  check(RV.legalMoves(c.board, RV.BLACK).map((m) => m.index).join() === '3', 'RV-F3: 黒が置けるのは4列目(3)だけ');
+  const b1 = RV.place(c.board, 3, RV.BLACK);
+  check(!RV.hasMove(b1, RV.WHITE) && RV.hasMove(b1, RV.BLACK), 'RV-F3: 置いたあと白は置けず(パス)、黒は続けて置ける');
+  const b2 = RV.place(b1, 5, RV.BLACK);
+  check(b2 && RV.isOver(b2) && RV.count(b2).black === 6 && RV.count(b2).white === 0, 'RV-F3: 6列目(5)に置くと終局(黒6対白0)');
+  const d = val(F('RV-F4'));
+  check(RV.isOver(d.board) && RV.winner(d.board) === 0 && RV.count(d.board).black === 1 && RV.count(d.board).white === 1, 'RV-F4: 引き分けで終局');
+  const e = val(F('RV-F5'));
+  check(e.turn === RV.WHITE && RV.count(e.board).black === 4 && RV.count(e.board).white === 1 && e.history.length === 1, 'RV-F5: 白の番。黒4白1、戻す履歴1');
+}
+// ババ抜き
+{
+  const a = val(F('BB-F1')).st;
+  check(BB.target(a, 0) === 1, 'BB-F1: あなたはたろうから引く');
+  const r = BB.draw(a, 0);
+  check(r.paired && BB.isOver(r.state) && BB.loser(r.state) === 2 && r.state.finished.join() === '1,0', 'BB-F1: ペア成立で、はなこの負け');
+  const b = val(F('BB-F2')).st;
+  const r2 = BB.draw(b, 0);
+  check(BB.isJoker(r2.card) && BB.isOver(r2.state) && BB.loser(r2.state) === 0, 'BB-F2: ババを引いて、あなたの負け');
+  const c = val(F('BB-F3')).st;
+  check(c.n === 4 && c.hands.flat().filter(BB.isJoker).length === 1 && c.hands.every((h) => BB.discardPairs(h).pairs.length === 0), 'BB-F3: ババは1枚で、各手札にペアなし');
+  const r3 = BB.draw(c, 0);
+  check(r3.paired && r3.state.finished.join() === '1' && r3.state.turn === 2, 'BB-F3: ♦9を引くとペア、たろうがあがり、次ははなこ');
 }
 console.log(failed ? `失敗 ${failed}` : '試験用の固定盤面: すべて合格');
 process.exit(failed ? 1 : 0);
