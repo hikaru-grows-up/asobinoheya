@@ -3,12 +3,14 @@ import * as E from './engine.js';
 const KEY = 'asobinoheya.sevens.v1';
 const $ = (id) => document.getElementById(id);
 const CPU_DELAY = 800;
+const FIRST_DELAY = 2500; // 新しく配った直後の、最初のCPUの1手だけは、長めに待つ(配った直後の画面を確かめられるように)
 const PASS_DELAY = 1100;
 
 let n = 3;
 let st = null;
 let log = [];
 let timer = null;
+let firstMove = false; // newGame の直後だけ true
 
 function save() {
   try {
@@ -126,7 +128,9 @@ function advance() {
     if (!E.playableCards(st, 0).length) timer = setTimeout(() => step(0, null), PASS_DELAY);
     return; // 出せるカードがあれば、あなたが選ぶのを待つ
   }
-  timer = setTimeout(() => step(st.turn, E.cpuPick(st, st.turn)), CPU_DELAY);
+  const wait = firstMove ? FIRST_DELAY : CPU_DELAY;
+  firstMove = false;
+  timer = setTimeout(() => step(st.turn, E.cpuPick(st, st.turn)), wait);
 }
 
 function step(i, card) {
@@ -142,6 +146,7 @@ function newGame(num = n) {
   clearTimeout(timer);
   n = num;
   st = E.newGame(n);
+  firstMove = true;
   log = [`${n}人で始めます。♦7を持っている${E.NAMES[st.turn]}から始まります。`];
   hideMsg();
   advance();
