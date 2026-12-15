@@ -1,0 +1,55 @@
+/* 五目並べ専用のデザイン */
+.gk-turn {
+  min-height: 1.6em;
+  margin: 0 0 8px;
+  text-align: center;
+  font-weight: 800;
+  color: var(--ink);
+}
+.gk-board {
+  display: grid;
+  grid-template-columns: repeat(13, minmax(0, 1fr));
+  grid-template-rows: repeat(13, minmax(0, 1fr));
+  width: 100%;
+  max-width: min(480px, max(280px, calc(100vh - 360px)));
+  aspect-ratio: 1;
+  margin: 0 auto;
+  padding: 2px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  background: #e2b866;
+  box-shadow: var(--shadow);
+  user-select: none;
+  -webkit-user-select: none;
+  outline-offset: 3px;
+}
+.gk-cell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+/* 線(マスの中心で交わる) */
+.gk-cell::before, .gk-cell::after { content: ""; position: absolute; background: #5b4217; pointer-events: none; }
+.gk-cell::before { left: 0; right: 0; top: calc(50% - 0.5px); height: 1px; }
+.gk-cell::after { top: 0; bottom: 0; left: calc(50% - 0.5px); width: 1px; }
+.gk-cell.l::before { left: 50%; }
+.gk-cell.r::before { right: 50%; }
+.gk-cell.t::after { top: 50%; }
+.gk-cell.bm::after { bottom: 50%; }
+.gk-cell.star .dot { position: absolute; width: 22%; height: 22%; border-radius: 50%; background: #5b4217; pointer-events: none; }
+.gk-board:focus .gk-cell.cursor { outline: 3px solid #2a7de1; outline-offset: -3px; z-index: 2; } /* 選択の枠は、盤面にフォーカスがあるときだけ */
+.gk-cell .stone {
+  position: relative;
+  z-index: 1;
+  width: 86%;
+  height: 86%;
+  border-radius: 50%;
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.45);
+}
+.gk-cell.b .stone { background: radial-gradient(circle at 35% 30%, #5a5a5a, #111 70%); }
+.gk-cell.w .stone { background: radial-gradient(circle at 35% 30%, #fff, #d9d9d0 75%); }
+.gk-cell.last .stone { box-shadow: 0 0 0 3px #ffd36b, 0 2px 3px rgba(0, 0, 0, 0.45); }
+.gk-cell.win .stone { box-shadow: 0 0 0 3px #e53935, 0 2px 3px rgba(0, 0, 0, 0.45); }

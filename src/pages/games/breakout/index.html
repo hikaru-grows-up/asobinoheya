@@ -1,0 +1,73 @@
+---
+title: ブロック崩しを無料でオンラインで遊ぶ
+description: 登録不要・無料で遊べるブロック崩し。パドルでボールを打ち返して、ブロックをすべてこわそう。かんたん・ふつう・むずかしいの3段階、全3ステージ。スマホでもパソコンでも遊べます。
+---
+    <link rel="stylesheet" href="/assets/css/cardgame.css">
+    <link rel="stylesheet" href="/games/breakout/style.css">
+
+    <nav class="crumbs" aria-label="現在の場所"><a href="/">トップ</a><span>›</span><span>ブロック崩し</span></nav>
+    <h1 class="page-title">ブロック崩し</h1>
+    <p class="lead">パドルでボールを打ち返して、ならんだブロックをぜんぶこわす、定番のアクションゲーム。全3ステージ。マウスや指でパドルを動かして遊びます。登録なし・無料です。</p>
+
+    <div class="gm-wrap" style="max-width: 420px">
+      <div class="gm-top">
+        <div class="gm-stats">
+          <div class="stat"><span class="k">スコア</span><span class="v" id="st-score">0</span></div>
+          <div class="stat"><span class="k">ライフ</span><span class="v" id="st-lives">3</span></div>
+          <div class="stat"><span class="k">ステージ</span><span class="v" id="st-stage">1/3</span></div>
+          <div class="stat"><span class="k">ベスト</span><span class="v" id="st-best">0</span></div>
+        </div>
+        <div class="gm-seg" role="group" aria-label="むずかしさ">
+          <button type="button" data-level="easy">かんたん</button>
+          <button type="button" data-level="normal">ふつう</button>
+          <button type="button" data-level="hard">むずかしい</button>
+        </div>
+      </div>
+
+      <p class="bo-status" id="status" role="status" aria-live="polite"></p>
+      <div class="bo-wrap">
+        <canvas id="cv" class="bo-canvas" width="360" height="480" tabindex="0" aria-label="ブロック崩しの画面。左右の矢印キーでパドルを動かし、スペースキーで発射します"></canvas>
+      </div>
+
+      <div class="gm-actions">
+        <button type="button" id="btn-go">発射</button>
+        <button type="button" id="btn-pause">一時停止</button>
+        <button type="button" id="btn-new">新しいゲーム</button>
+      </div>
+      <div class="gm-message" id="msg" hidden></div>
+    </div>
+
+    <noscript><p class="empty">このゲームを遊ぶには、JavaScriptを有効にしてください。</p></noscript>
+    <script type="module" src="/games/breakout/game.js"></script>
+
+    <section class="howto">
+      <h2>ブロック崩しの遊び方</h2>
+      <p>画面の下のパドルを左右に動かして、ボールを打ち返します。ボールが当たったブロックは、こわれて消えます。<strong>ブロックをぜんぶこわすと、次のステージ</strong>へ進みます。3つのステージをすべてクリアすると、ゲームクリアです。</p>
+
+      <h3>基本のルール</h3>
+      <ul>
+        <li>ボールを下に落としてしまうと、<strong>ライフが1つ減ります</strong>。ライフがなくなると、ゲームオーバーです。</li>
+        <li>ライフは、「かんたん」が5つ、「ふつう」と「むずかしい」が3つです。むずかしさで、ボールの速さとパドルの長さが変わります。</li>
+        <li>上の段のブロックほど、高い点数になります。色が濃いブロック(ステージ3など)は、<strong>2回当てないと消えません</strong>。</li>
+        <li>ステージが進むと、ボールが少しずつ速くなります。ゲームクリアのときは、残りのライフ1つにつき100点が加わります。</li>
+      </ul>
+
+      <h3>操作のしかた</h3>
+      <ul>
+        <li>パソコンでは、<strong>マウスを動かす</strong>か、左右の矢印キーで、パドルを動かします。スマホでは、画面の上を指でなぞります。</li>
+        <li>ボールは、画面をタップ(クリック)するか、スペースキー、または「発射」ボタンで打ち出します。ライフが減ったときも、同じように打ち直します。</li>
+        <li>「一時停止」で、ゲームを止められます(Pキーでも止められます)。ほかのタブを開いたときも、自動で止まります。</li>
+        <li>むずかしさを変えると、新しいゲームが始まります。</li>
+      </ul>
+
+      <h3>コツ</h3>
+      <ul>
+        <li>パドルの<strong>はしで打つと、ボールは、ななめに大きく飛びます</strong>。真ん中で打つと、まっすぐ上へ飛びます。</li>
+        <li>はじめは、ボールの真下で待つよりも、<strong>少しずらして</strong>打つと、ブロックのすみまで狙えます。</li>
+        <li>ブロックを、はしから1列ずつ消して、ボールが<strong>上の空間に入りこむ</strong>ようにすると、続けてたくさんこわせます。</li>
+      </ul>
+
+      <h3>よくある質問</h3>
+      <p><strong>途中でやめたら、どうなりますか?</strong><br>このゲームは、動いている途中の状態は保存しません。「ベスト」(いちばん高いスコア)だけが、むずかしさごとに、ご利用のブラウザの中に保存されます。</p>
+      <p><strong>スマホでパドルが動かせません。</strong><br>ブロック崩しの画面の上で、指をなぞってください。画面が動いてしまうときは、画面のはしではなく、中でなぞってみてください。</p>
+    </section>

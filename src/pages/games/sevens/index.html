@@ -1,0 +1,70 @@
+---
+title: 七並べを無料でオンラインで遊ぶ
+description: 登録不要・無料で遊べる七並べ。コンピューターと、2人・3人・4人で対戦できます。出せるカードが光るので、初心者でも安心。ルール説明つき。スマホでもパソコンでも遊べます。
+---
+    <link rel="stylesheet" href="/assets/css/cardgame.css">
+    <link rel="stylesheet" href="/games/sevens/style.css">
+
+    <nav class="crumbs" aria-label="現在の場所"><a href="/">トップ</a><span>›</span><span>七並べ</span></nav>
+    <h1 class="page-title">七並べ</h1>
+    <p class="lead">トランプの定番ゲーム。場に出ている7のとなりのカードを、順番につないで出していき、手札を先になくした人の勝ちです。出せるカードは光ります。登録なし・無料で、途中から続きも遊べます。</p>
+
+    <div class="gm-wrap" style="max-width: 680px">
+      <div class="gm-top">
+        <div class="gm-stats">
+          <div class="stat"><span class="k">あなたの手札</span><span class="v" id="st-mine">0</span></div>
+          <div class="stat"><span class="k">あなたのパス</span><span class="v" id="st-pass">0/3</span></div>
+        </div>
+        <button type="button" id="btn-new" class="gm-btn">新しいゲーム</button>
+        <div class="gm-seg" role="group" aria-label="人数">
+          <button type="button" data-level="2">2人</button>
+          <button type="button" data-level="3">3人</button>
+          <button type="button" data-level="4">4人</button>
+        </div>
+      </div>
+
+      <div class="sv-table">
+        <div class="sv-opps" id="opps"></div>
+        <div class="sv-board" id="board" role="group" aria-label="場に出ているカード"></div>
+        <p class="sv-log" id="log" role="status" aria-live="polite"></p>
+        <div class="sv-me">
+          <div class="sv-fan" id="hand"></div>
+        </div>
+      </div>
+
+      <div class="gm-message" id="msg" hidden></div>
+    </div>
+
+    <noscript><p class="empty">このゲームを遊ぶには、JavaScriptを有効にしてください。</p></noscript>
+    <script type="module" src="/games/sevens/game.js"></script>
+
+    <section class="howto">
+      <h2>七並べの遊び方</h2>
+      <p>52枚のトランプを、全員に配ります。場には、♠♥♦♣それぞれの<strong>7</strong>から、となりの数字をつないで、1列ずつ並べていきます。<strong>手札を先になくした人の勝ち</strong>です。</p>
+
+      <h3>基本のルール</h3>
+      <ul>
+        <li>最初は、♦の7を持っている人から始まります。</li>
+        <li>7は、いつでも出せます。7が出ているマークは、その<strong>となりの数字(6と8)</strong>が出せます。そのとなり(5と9)は、6や8が出てから、というふうに、7から外へ向かってつなげます。</li>
+        <li>出せるカードがあるときは、必ず1枚出します。出せるカードがないときは<strong>パス</strong>になります。パスは自動で行われます。</li>
+        <li>パスは<strong>3回まで</strong>です。4回目のパスで、その人は負け(脱落)となり、手札はすべて場に出されます。あなたが脱落すると、そこでゲームは終わります。</li>
+      </ul>
+
+      <h3>操作のしかた</h3>
+      <ul>
+        <li>あなたの番になったら、光っているカード(出せるカード)を、タップ(クリック)します。</li>
+        <li>光っていないカードは、いまは出せません。出せるカードがないときは、自動でパスになります。</li>
+        <li>人数は、2人・3人・4人から選べます。変えると、新しいゲームが始まります。</li>
+      </ul>
+
+      <h3>コツ</h3>
+      <ul>
+        <li>出せるカードが何枚かあるときは、<strong>自分の手札につながるほう</strong>を先に出すと、次の番に出せるカードが増えます。</li>
+        <li>7から遠い、<strong>AやKに近いカード</strong>は、出せる機会が少ないので、出せるうちに出しましょう。</li>
+        <li>パスは3回までです。あと何回パスできるかを、画面の「あなたのパス」で、いつも確認しましょう。</li>
+      </ul>
+
+      <h3>よくある質問</h3>
+      <p><strong>途中でやめたら、どうなりますか?</strong><br>ご利用のブラウザの中に、進み具合が自動で保存されます。同じ端末とブラウザで開けば、続きから遊べます。</p>
+      <p><strong>パスを、自分で選べますか?</strong><br>いいえ。出せるカードがないときだけ、自動でパスになります。出せるカードがあるのに、わざとパスすることは、このゲームではできません。</p>
+    </section>

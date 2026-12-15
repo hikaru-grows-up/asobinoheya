@@ -15,6 +15,8 @@ import * as WS from '../games/wordsearch/engine.js';
 import * as G48 from '../games/2048/engine.js';
 import * as RV from '../games/reversi/engine.js';
 import * as BB from '../games/babanuki/engine.js';
+import * as GK from '../games/gomoku/engine.js';
+import * as SV from '../games/sevens/engine.js';
 
 const K = (g) => 'asobinoheya.' + g + '.v1';
 const card = (s, r, up = true) => ({ s, r, up });
@@ -234,6 +236,47 @@ function babanuki(hands) {
   return { [K('babanuki')]: { n, st: { n, hands, finished: [], turn: 0 }, log: ['(試験用の配りです)'] } };
 }
 
+// ---- 五目並べ ----
+// 盤面を、文字(. 空き / b 黒=あなた / w 白=CPU)の13行で書く。
+function gomoku(rows, turn = GK.BLACK, level = 'normal') {
+  const board = rows.join('').split('').map((ch) => (ch === 'b' ? GK.BLACK : ch === 'w' ? GK.WHITE : GK.EMPTY));
+  return { [K('gomoku')]: { level, board, turn, history: [], last: -1 } };
+}
+const GK_EMPTY = '.............';
+const gkRows = (list) => Array.from({ length: 13 }, (_, r) => list[r] || GK_EMPTY);
+// 引き分けになる盤面:空きは1マスだけ。そこに黒を置くと、満杯で、5つならばない(2行ごとに色をずらした市松もよう)
+export function gomokuDrawRows() {
+  const N = GK.N;
+  const at = (r, c) => r * N + c;
+  const base = [];
+  for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) base[at(r, c)] = (c + (Math.floor(r / 2) % 2)) % 2 ? GK.BLACK : GK.WHITE;
+  for (let i = base.length - 1; i >= 0; i--) {
+    if (base[i] !== GK.WHITE) continue;
+    const full = base.slice();
+    full[i] = GK.BLACK;
+    if (GK.findWin(full) || GK.count(full).black !== 85) continue;
+    const rows = [];
+    for (let r = 0; r < N; r++) rows.push(Array.from({ length: N }, (_, c) => (at(r, c) === i ? '.' : base[at(r, c)] === GK.BLACK ? 'b' : 'w')).join(''));
+    return { rows, empty: i };
+  }
+  return null;
+}
+
+// ---- 七並べ ----
+// hands は、[あなた, たろう, ...] の手札。table は、すでに場に出ているカード。turn は、いま出す人。passes は、パスした回数。
+function sevens(hands, o = {}) {
+  const st = SV.makeState(hands);
+  for (const c of o.table ?? []) st.table[c.s][c.r] = true;
+  st.turn = o.turn ?? 0;
+  st.passes = o.passes ?? st.passes;
+  return { [K('sevens')]: { n: hands.length, st, log: ['(試験用の配りです)'] } };
+}
+
+// ---- ブロック崩し ----
+function breakout(best) {
+  return { [K('breakout')]: { level: 'normal', best: { easy: 0, normal: 0, hard: 0, ...best } } };
+}
+
 export const FIXTURES = [
   { id: 'SD-F1', game: 'sudoku', url: '/games/sudoku/', title: '数独:残り1マス(正解を入れるとクリア)', build: () => sudoku(false) },
   { id: 'SD-F2', game: 'sudoku', url: '/games/sudoku/', title: '数独:まちがった数字で全マスが埋まっている', build: () => sudoku(true) },
@@ -279,6 +322,19 @@ FIXTURES.push(
   { id: 'BB-F1', game: 'babanuki', url: '/games/babanuki/', title: 'ババ抜き(3人):たろうの♦3を引くとペアで、あなたとたろうがあがる(はなこの負け)', build: () => babanuki([[C('s', 3)], [C('d', 3)], [JK()]]) },
   { id: 'BB-F2', game: 'babanuki', url: '/games/babanuki/', title: 'ババ抜き(2人):相手の手札はババ1枚だけ。引くと、あなたの負けが決まる', build: () => babanuki([[C('s', 3), C('h', 9)], [JK()]]) },
   { id: 'BB-F3', game: 'babanuki', url: '/games/babanuki/', title: 'ババ抜き(4人):終盤(あなた♠5♥9・たろう♦9・はなこ♠Q♠Kとババ・じろう♣5♥Q♥K)。♦9を引くとペア。そのあとあなたが引かれてあがり、CPU2人が残る', build: () => babanuki([[C('s', 5), C('h', 9)], [C('d', 9)], [C('s', 12), C('s', 13), JK()], [C('c', 5), C('h', 12), C('h', 13)]]) },
+);
+
+FIXTURES.push(
+  { id: 'GK-F1', game: 'gomoku', url: '/games/gomoku/', title: '五目並べ:あなた(黒)が横に4つ。右どなりの1か所(6行6列)に置くと5つで勝ち', build: () => gomoku(gkRows(['', '', '', '', '', 'wbbbb.w......', '', 'w.w..........', '', ''])) },
+  { id: 'GK-F2', game: 'gomoku', url: '/games/gomoku/', title: '五目並べ:白(CPU)が横に4つ並ぶ。左は黒で止まっている。あなたが右はしの1か所(6行9列)に置かないと、白が5つで勝つ', build: () => gomoku(gkRows(['', '', '', '', 'b...b..b.....', '...bwwww.....', '', '', '', ''])) },
+  { id: 'GK-F3', game: 'gomoku', url: '/games/gomoku/', title: '五目並べ:空きマスが1つだけ。置くと盤面がうまり、5つならばず、引き分けで終局', build: () => gomoku(gomokuDrawRows().rows) },
+  { id: 'GK-F4', game: 'gomoku', url: '/games/gomoku/', title: '五目並べ:白(CPU)の番から始まる(黒1・白0。コンピューターが自動で打つ)', build: () => gomoku(gkRows(['', '', '', '', '', '', '......b......']), GK.WHITE) },
+  { id: 'SV-F1', game: 'sevens', url: '/games/sevens/', title: '七並べ(3人):あなたの手札は♥8の1枚だけ。出すとあがり(勝ち)', build: () => sevens([[C('h', 8)], [C('s', 7), C('s', 9)], [C('c', 7), C('c', 5)]], { table: [C('h', 7)] }) },
+  { id: 'SV-F2', game: 'sevens', url: '/games/sevens/', title: '七並べ(3人):あなたは出せるカードがなく、すでに3回パス済み。自動で4回目のパスになり、脱落(負け)', build: () => sevens([[C('s', 5), C('c', 9)], [C('d', 8), C('h', 7)], [C('h', 8), C('c', 7)]], { table: [C('d', 7)], passes: [3, 0, 0] }) },
+  { id: 'SV-F3', game: 'sevens', url: '/games/sevens/', title: '七並べ(3人):あなたは出せるカードがなく、自動でパス(1回目)。そのあと、たろう・はなこが続く', build: () => sevens([[C('s', 5), C('c', 9)], [C('d', 8), C('h', 7)], [C('h', 8), C('c', 7)]], { table: [C('d', 7)] }) },
+  { id: 'SV-F4', game: 'sevens', url: '/games/sevens/', title: '七並べ(3人):たろうの番。出せるカードがなく、3回パス済み。脱落して、手札(♠4♠5)が場に出る。ゲームは続く', build: () => sevens([[C('d', 8), C('c', 7)], [C('s', 5), C('s', 4)], [C('h', 7), C('h', 8)]], { table: [C('d', 7)], turn: 1, passes: [0, 3, 0] }) },
+  { id: 'SV-F5', game: 'sevens', url: '/games/sevens/', title: '七並べ(3人):たろうの番。たろうの手札は♥8の1枚だけで、出せる。出すとたろうがあがり、あなたの負け', build: () => sevens([[C('s', 5), C('c', 9)], [C('h', 8)], [C('c', 7), C('c', 8)]], { table: [C('h', 7)], turn: 1 }) },
+  { id: 'BO-F1', game: 'breakout', url: '/games/breakout/', title: 'ブロック崩し:「ふつう」のベストが1234点(ほかは0点)', build: () => breakout({ normal: 1234 }) },
 );
 
 export const SC_TEST_CASES = SC_CASES;

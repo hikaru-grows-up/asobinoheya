@@ -154,5 +154,44 @@
     ],
     "published": true,
     "color": "#e4dcf2"
+  },
+  {
+    "id": "gomoku",
+    "name": "五目並べ",
+    "url": "/games/gomoku/",
+    "description": "コンピューターと対戦する、石を5つ先に並べるゲーム。つよさは3段階。1つ戻すも使えます。",
+    "emoji": "⚪",
+    "tags": [
+      "対戦",
+      "3段階"
+    ],
+    "published": true,
+    "color": "#f3e3c0"
+  },
+  {
+    "id": "sevens",
+    "name": "七並べ",
+    "url": "/games/sevens/",
+    "description": "トランプの定番、七並べ。コンピューターと、2人・3人・4人で遊べます。出せるカードは光ります。",
+    "emoji": "7️⃣",
+    "tags": [
+      "トランプ",
+      "2〜4人"
+    ],
+    "published": true,
+    "color": "#d8e6f5"
+  },
+  {
+    "id": "breakout",
+    "name": "ブロック崩し",
+    "url": "/games/breakout/",
+    "description": "パドルでボールを打ち返して、ブロックをぜんぶこわす定番アクション。全3ステージ、3段階のむずかしさ。",
+    "emoji": "🧱",
+    "tags": [
+      "アクション",
+      "全3ステージ"
+    ],
+    "published": true,
+    "color": "#f9dcd5"
   }
 ]

@@ -1,0 +1,19 @@
+/* ブロック崩し専用のデザイン */
+.bo-status { min-height: 1.6em; margin: 0 0 8px; text-align: center; font-weight: 800; color: var(--ink); }
+.bo-wrap { display: flex; justify-content: center; }
+.bo-canvas {
+  display: block;
+  width: 100%;
+  max-width: min(360px, max(220px, calc((100vh - 360px) * 0.75)));
+  aspect-ratio: 3 / 4;
+  height: auto;
+  border-radius: 12px;
+  background: #14213d;
+  box-shadow: var(--shadow);
+  touch-action: none; /* 指でなぞっても、画面が動かない */
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: none;
+  outline-offset: 3px;
+}
+.bo-canvas:focus-visible { outline: 3px solid #2a7de1; }

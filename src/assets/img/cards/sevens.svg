@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 130" aria-hidden="true">
+<rect x="60" y="10" width="28" height="25" rx="3" fill="#fff" stroke="#9a9a9a"/><text x="74" y="28" text-anchor="middle" font-size="14" font-weight="800" fill="#222" font-family="sans-serif">5♠</text>
+<rect x="94" y="10" width="28" height="25" rx="3" fill="#fff" stroke="#9a9a9a"/><text x="108" y="28" text-anchor="middle" font-size="14" font-weight="800" fill="#222" font-family="sans-serif">6♠</text>
+<rect x="128" y="10" width="28" height="25" rx="3" fill="#fff" stroke="#9a9a9a"/><text x="142" y="28" text-anchor="middle" font-size="14" font-weight="800" fill="#222" font-family="sans-serif">7♠</text>
+<rect x="162" y="10" width="28" height="25" rx="3" fill="#fff" stroke="#9a9a9a"/><text x="176" y="28" text-anchor="middle" font-size="14" font-weight="800" fill="#222" font-family="sans-serif">8♠</text>
+<rect x="196" y="10" width="28" height="25" rx="3" fill="none" stroke="#9a9a9a" stroke-dasharray="3 3"/>
+<rect x="60" y="39" width="28" height="25" rx="3" fill="none" stroke="#9a9a9a" stroke-dasharray="3 3"/>
+<rect x="94" y="39" width="28" height="25" rx="3" fill="#fff" stroke="#9a9a9a"/><text x="108" y="57" text-anchor="middle" font-size="14" font-weight="800" fill="#c81e1e" font-family="sans-serif">6♥</text>
+<rect x="128" y="39" width="28" height="25" rx="3" fill="#fff" stroke="#9a9a9a"/><text x="142" y="57" text-anchor="middle" font-size="14" font-weight="800" fill="#c81e1e" font-family="sans-serif">7♥</text>
+<rect x="162" y="39" width="28" height="25" rx="3" fill="#fff" stroke="#9a9a9a"/><text x="176" y="57" text-anchor="middle" font-size="14" font-weight="800" fill="#c81e1e" font-family="sans-serif">8♥</text>
+<rect x="196" y="39" width="28" height="25" rx="3" fill="none" stroke="#9a9a9a" stroke-dasharray="3 3"/>
+<rect x="60" y="68" width="28" height="25" rx="3" fill="#fff" stroke="#9a9a9a"/><text x="74" y="86" text-anchor="middle" font-size="14" font-weight="800" fill="#c81e1e" font-family="sans-serif">5♦</text>
+<rect x="94" y="68" width="28" height="25" rx="3" fill="#fff" stroke="#9a9a9a"/><text x="108" y="86" text-anchor="middle" font-size="14" font-weight="800" fill="#c81e1e" font-family="sans-serif">6♦</text>
+<rect x="128" y="68" width="28" height="25" rx="3" fill="#fff" stroke="#9a9a9a"/><text x="142" y="86" text-anchor="middle" font-size="14" font-weight="800" fill="#c81e1e" font-family="sans-serif">7♦</text>
+<rect x="162" y="68" width="28" height="25" rx="3" fill="#fff" stroke="#9a9a9a"/><text x="176" y="86" text-anchor="middle" font-size="14" font-weight="800" fill="#c81e1e" font-family="sans-serif">8♦</text>
+<rect x="196" y="68" width="28" height="25" rx="3" fill="none" stroke="#9a9a9a" stroke-dasharray="3 3"/>
+<rect x="60" y="97" width="28" height="25" rx="3" fill="none" stroke="#9a9a9a" stroke-dasharray="3 3"/>
+<rect x="94" y="97" width="28" height="25" rx="3" fill="#fff" stroke="#9a9a9a"/><text x="108" y="115" text-anchor="middle" font-size="14" font-weight="800" fill="#222" font-family="sans-serif">6♣</text>
+<rect x="128" y="97" width="28" height="25" rx="3" fill="#fff" stroke="#9a9a9a"/><text x="142" y="115" text-anchor="middle" font-size="14" font-weight="800" fill="#222" font-family="sans-serif">7♣</text>
+<rect x="162" y="97" width="28" height="25" rx="3" fill="#fff" stroke="#9a9a9a"/><text x="176" y="115" text-anchor="middle" font-size="14" font-weight="800" fill="#222" font-family="sans-serif">8♣</text>
+<rect x="196" y="97" width="28" height="25" rx="3" fill="none" stroke="#9a9a9a" stroke-dasharray="3 3"/>
+</svg>

@@ -65,7 +65,7 @@ for (const g of games) {
   const css = exists(`${dir}style.css`) ? read(`${dir}style.css`) : '';
   const idx = read(`${dir}index.html`);
   const hiddenClasses = new Set();
-  for (const m of (idx + js).matchAll(/<[^<>]*\bhidden\b[^<>]*>/g)) {
+  for (const m of (idx + js).matchAll(/<[^<>]*(?<![-\w])hidden\b[^<>]*>/g)) {
     const c = (m[0].match(/class\s*=\s*["']([^"']*)["']/) || [])[1] || '';
     for (const k of c.split(/\s+/)) if (k) hiddenClasses.add(k);
   }

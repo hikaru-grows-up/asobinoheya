@@ -10,6 +10,8 @@ import * as SL from '../src/pages/games/slide/engine.js';
 import * as G48 from '../src/pages/games/2048/engine.js';
 import * as RV from '../src/pages/games/reversi/engine.js';
 import * as BB from '../src/pages/games/babanuki/engine.js';
+import * as GK from '../src/pages/games/gomoku/engine.js';
+import * as SV from '../src/pages/games/sevens/engine.js';
 
 let failed = 0;
 const check = (c, m) => { if (!c) { failed++; console.error('NG: ' + m); } };
@@ -232,5 +234,72 @@ for (const [id, moves, sec, best, want] of [['MM-F2', 5, 30, { moves: 6, sec: 60
   }
   check(stuck === 0, 'BB-F3: 200通りの引き方すべてで終局する(未終局 ' + stuck + ')');
 }
+
+
+// 五目並べ
+{
+  const at = (r, c) => (r - 1) * GK.N + (c - 1); // 1始まりの行・列
+  const a = val(F('GK-F1'));
+  const ca = GK.count(a.board);
+  check(a.turn === 1 && ca.black === ca.white, 'GK-F1: 黒の番で、石の数が同じ');
+  check(GK.findWin(a.board) === null, 'GK-F1: まだ勝負はついていない');
+  const a2 = GK.place(a.board, at(6, 6), GK.BLACK);
+  check(a2 && GK.findWin(a2) && GK.findWin(a2).color === 1 && GK.findWin(a2).cells.length === 5, 'GK-F1: 6行6列に置くと、黒の5つで勝ち');
+  check(GK.cpuMove(a.board, GK.WHITE, 'normal', () => 0.5) === at(6, 6), 'GK-F1: 置かずにCPUの番なら、CPUが6行6列を止める(狙いの確認)');
+  const b = val(F('GK-F2'));
+  const cb = GK.count(b.board);
+  check(b.turn === 1 && cb.black === cb.white && cb.white === 4, 'GK-F2: 黒の番で、石は4対4');
+  check(GK.findWin(b.board) === null, 'GK-F2: まだ勝負はついていない');
+  check(GK.scoreAt(b.board, at(6, 9), GK.WHITE) >= 100000, 'GK-F2: 白は6行9列に置くと5つになる');
+  check(GK.scoreAt(b.board, at(6, 3), GK.WHITE) < 100000, 'GK-F2: 左側からは5つにならない(黒が止めている)');
+  const b2 = GK.place(b.board, at(6, 9), GK.BLACK);
+  for (const lv of ['easy', 'normal', 'hard']) check(!b2 || GK.scoreAt(b2, GK.cpuMove(b2, GK.WHITE, lv, () => 0.5), GK.WHITE) < 100000, 'GK-F2: ' + lv + ' 黒が止めたあと、白はすぐには勝てない');
+  const c = val(F('GK-F3'));
+  const cc = GK.count(c.board);
+  check(cc.black === 84 && cc.white === 84 && c.board.filter((v) => v === 0).length === 1 && GK.findWin(c.board) === null, 'GK-F3: 空き1マス、84対84、勝負はついていない');
+  const empty = c.board.indexOf(0);
+  const c2 = GK.place(c.board, empty, GK.BLACK);
+  check(c2 && GK.isFull(c2) && GK.findWin(c2) === null && GK.isOver(c2), 'GK-F3: 最後の1手で、満杯・5つなしの引き分け');
+  const d = val(F('GK-F4'));
+  check(d.turn === 2 && GK.count(d.board).black === 1 && GK.count(d.board).white === 0, 'GK-F4: 白の番(黒1・白0)');
+}
+
+// 七並べ
+{
+  const a = val(F('SV-F1')).st;
+  check(a.n === 3 && a.turn === 0 && SV.isPlayable(a, { s: 'h', r: 8 }), 'SV-F1: あなたは♥8を出せる');
+  const ra = SV.act(a, 0, { s: 'h', r: 8 });
+  check(ra && SV.isOver(ra.state) && SV.winnerOf(ra.state) === 0, 'SV-F1: 出すとあなたの勝ち');
+  const b = val(F('SV-F2')).st;
+  check(b.turn === 0 && SV.playableCards(b, 0).length === 0 && b.passes[0] === 3, 'SV-F2: あなたは出せるカードがなく、3回パス済み');
+  const rb = SV.act(b, 0, null);
+  check(rb && rb.kind === 'out' && SV.isOver(rb.state) && SV.winnerOf(rb.state) === -1, 'SV-F2: 4回目のパスで脱落して、負け');
+  const c = val(F('SV-F3')).st;
+  check(c.turn === 0 && SV.playableCards(c, 0).length === 0 && c.passes[0] === 0, 'SV-F3: あなたは出せるカードがなく、パス0回');
+  const rc = SV.act(c, 0, null);
+  check(rc && rc.kind === 'pass' && rc.state.passes[0] === 1 && rc.state.turn === 1, 'SV-F3: パスして、たろうの番');
+  check(SV.playableCards(rc.state, 1).length >= 1, 'SV-F3: たろうは出せる(♦8)');
+  const d = val(F('SV-F4')).st;
+  check(d.turn === 1 && SV.playableCards(d, 1).length === 0 && d.passes[1] === 3, 'SV-F4: たろうは出せず、3回パス済み');
+  const rd = SV.act(d, 1, null);
+  check(rd && rd.kind === 'out' && rd.state.out[1] && rd.state.table.s[4] && rd.state.table.s[5] && !SV.isOver(rd.state) && rd.state.turn === 2, 'SV-F4: たろうが脱落し、♠4♠5が場に出て、はなこの番');
+  const e = val(F('SV-F5')).st;
+  check(e.turn === 1 && SV.isPlayable(e, { s: 'h', r: 8 }), 'SV-F5: たろうは♥8を出せる');
+  const re = SV.act(e, 1, SV.cpuPick(e, 1));
+  check(re && SV.isOver(re.state) && SV.winnerOf(re.state) === 1, 'SV-F5: たろうが出して、あがる(あなたの負け)');
+  for (const k of ['SV-F1', 'SV-F2', 'SV-F3', 'SV-F4', 'SV-F5']) {
+    const s = val(F(k)).st;
+    const all = s.hands.flat();
+    check(new Set(all.map(SV.cardName)).size === all.length, k + ': 手札にカードのだぶりがない');
+    check(all.every((x) => !s.table[x.s][x.r]), k + ': 場に出たカードが、手札にもある、ということがない');
+  }
+}
+
+// ブロック崩し
+{
+  const a = val(F('BO-F1'));
+  check(a.level === 'normal' && a.best.normal === 1234 && a.best.easy === 0 && a.best.hard === 0, 'BO-F1: 「ふつう」のベストが1234点');
+}
+
 console.log(failed ? `失敗 ${failed}` : '試験用の固定盤面: すべて合格');
 process.exit(failed ? 1 : 0);

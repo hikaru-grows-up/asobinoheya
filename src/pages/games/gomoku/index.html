@@ -1,0 +1,67 @@
+---
+title: 五目並べを無料でオンラインで遊ぶ
+description: 登録不要・無料で遊べる五目並べ。コンピューターと対戦できます。よわい・ふつう・つよいの3段階。1つ戻すもでき、初心者でも安心。ルール説明つき。スマホでもパソコンでも遊べます。
+---
+    <link rel="stylesheet" href="/assets/css/cardgame.css">
+    <link rel="stylesheet" href="/games/gomoku/style.css">
+
+    <nav class="crumbs" aria-label="現在の場所"><a href="/">トップ</a><span>›</span><span>五目並べ</span></nav>
+    <h1 class="page-title">五目並べ</h1>
+    <p class="lead">コンピューターと対戦する、定番の石ならべゲーム。たて・よこ・ななめに、自分の石を5つ先に並べたら勝ちです。あなたは黒で、先に打ちます。1つ戻すも使えます。登録なし・無料で、途中から続きも遊べます。</p>
+
+    <div class="gm-wrap" style="max-width: 520px">
+      <div class="gm-top">
+        <div class="gm-stats">
+          <div class="stat"><span class="k">あなた(黒)</span><span class="v" id="st-black">0</span></div>
+          <div class="stat"><span class="k">コンピューター(白)</span><span class="v" id="st-white">0</span></div>
+        </div>
+        <div class="gm-seg" role="group" aria-label="つよさ">
+          <button type="button" data-level="easy">よわい</button>
+          <button type="button" data-level="normal">ふつう</button>
+          <button type="button" data-level="hard">つよい</button>
+        </div>
+      </div>
+
+      <p class="gk-turn" id="turn" role="status" aria-live="polite"></p>
+      <div id="board" class="gk-board" tabindex="0" role="grid" aria-label="五目並べの盤面。矢印キーで選んで、EnterかSpaceで置きます"></div>
+
+      <div class="gm-actions">
+        <button type="button" id="btn-undo">1つ戻す</button>
+        <button type="button" id="btn-new">新しいゲーム</button>
+      </div>
+      <div class="gm-message" id="msg" hidden></div>
+    </div>
+
+    <noscript><p class="empty">このゲームを遊ぶには、JavaScriptを有効にしてください。</p></noscript>
+    <script type="module" src="/games/gomoku/game.js"></script>
+
+    <section class="howto">
+      <h2>五目並べの遊び方</h2>
+      <p>13×13の盤面の、線と線が交わる場所に、黒と白の石を交互に置いていきます。<strong>たて・よこ・ななめのどれかに、自分の石を5つ以上ならべたほうの勝ち</strong>です。このページでは、あなたが黒(先に打つ)、コンピューターが白です。</p>
+
+      <h3>基本のルール</h3>
+      <ul>
+        <li>石は、石のない場所なら、どこにでも置けます。いちど置いた石は、動かしたり取ったりできません。</li>
+        <li>5つちょうどでも、6つ以上ならんでも、勝ちです。禁じ手(置いてはいけない場所)はありません。</li>
+        <li>盤面がすべてうまっても、5つならんでいなければ、引き分けです。</li>
+      </ul>
+
+      <h3>操作のしかた</h3>
+      <ul>
+        <li>置きたい場所を、タップ(クリック)します。最後に置かれた石には、黄色の印が付きます。</li>
+        <li>パソコンでは、盤面を選んだあと、矢印キーで場所を動かし、EnterキーかSpaceキーで置けます。</li>
+        <li><strong>1つ戻す</strong>で、あなたの1手前(コンピューターの石も含めて)に戻れます。</li>
+        <li>コンピューターの強さは、「よわい」「ふつう」「つよい」から選べます。強さを変えると、新しいゲームが始まります。</li>
+      </ul>
+
+      <h3>コツ</h3>
+      <ul>
+        <li>まず、盤面の<strong>真ん中あたり</strong>に打ちましょう。四方に伸ばしやすくなります。</li>
+        <li>石が3つ、両はしが空いてならぶと、次に4つにされると防ぎきれなくなります。<strong>相手の3つは、早めに止めましょう</strong>。</li>
+        <li>勝つには、<strong>2か所で同時に4つ(または、あと1つで5つ)</strong>を作るのがコツです。どちらかを止められても、もう一方で勝てます。</li>
+      </ul>
+
+      <h3>よくある質問</h3>
+      <p><strong>途中でやめたら、どうなりますか?</strong><br>ご利用のブラウザの中に、進み具合が自動で保存されます。同じ端末とブラウザで開けば、続きから遊べます。</p>
+      <p><strong>先手(黒)は有利ですか?</strong><br>五目並べは、先に打つほうが有利と言われています。このゲームでは、あなたが先に打つので、まずは「ふつう」から試してみてください。</p>
+    </section>

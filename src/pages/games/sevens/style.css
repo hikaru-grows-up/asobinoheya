@@ -1,0 +1,77 @@
+/* 七並べ専用のデザイン */
+.sv-table {
+  padding: 10px 10px 12px;
+  border-radius: 18px;
+  background: radial-gradient(circle at 50% 25%, #2b8259 0%, #1b5f44 100%);
+  box-shadow: var(--shadow), inset 0 0 0 3px rgba(255, 255, 255, 0.08);
+  color: #fff;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.sv-opps { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 6px; margin-bottom: 6px; }
+.sv-opp, .sv-me { padding: 4px 8px 6px; border-radius: 12px; background: rgba(0, 0, 0, 0.16); }
+.sv-opp.turn { outline: 3px solid #ffd36b; }
+.sv-name, .sv-label { margin-bottom: 0; font-weight: 800; font-size: 0.95rem; }
+.sv-name small { margin-left: 6px; font-weight: 600; opacity: 0.9; }
+.sv-badge { margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: #ffd36b; color: #4b3a00; font-size: 0.8rem; }
+.sv-board { display: grid; gap: 3px; padding: 6px; border-radius: 10px; background: rgba(0, 0, 0, 0.2); }
+.sv-row { display: grid; grid-template-columns: 1.2em repeat(13, minmax(0, 1fr)); gap: 2px; align-items: center; }
+.sv-suit { font-size: 1.05rem; font-weight: 800; text-align: center; }
+.sv-suit.red { color: #ff9b9b; }
+.sv-slot {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: clamp(24px, 3.4vw, 28px);
+  border: 1px dashed rgba(255, 255, 255, 0.35);
+  border-radius: 3px;
+  color: rgba(255, 255, 255, 0.4);
+  font-size: clamp(0.55rem, 2.2vw, 0.85rem);
+  font-weight: 800;
+}
+.sv-slot.on { border: 1px solid #9a9a9a; background: #fff; color: #222; }
+.sv-slot.on.red { color: #c81e1e; }
+.sv-slot.seven { border-color: rgba(255, 211, 107, 0.8); }
+.sv-log { min-height: 3em; margin: 4px 4px; font-size: 0.95rem; line-height: 1.55; white-space: pre-line; }
+.sv-fan { display: flex; flex-wrap: wrap; gap: 4px; min-height: 52px; }
+.sv-card {
+  box-sizing: border-box;
+  width: 42px;
+  height: 58px;
+  padding: 0;
+  border: 1px solid #9a9a9a;
+  border-radius: 5px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  color: #222;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.1;
+  text-align: center;
+}
+.sv-card.red { color: #c81e1e; }
+.sv-card .su { display: block; font-size: 1.2em; }
+.sv-card:disabled { opacity: 0.45; }
+button.sv-card:not(:disabled) { border: 3px solid #ffd36b; cursor: pointer; }
+button.sv-card:not(:disabled):hover, button.sv-card:not(:disabled):focus-visible { outline: 3px solid #fff; transform: translateY(-3px); }
+.sv-hint { font-size: 0.85rem; opacity: 0.9; }
+@media (prefers-reduced-motion: reduce) { button.sv-card:not(:disabled):hover { transform: none; } }
+.gm-btn {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.gm-btn:hover { border-color: var(--brand); }
+/* 広い画面では、手札を1行に収める(枚数が多いときは、カードが少し細くなる) */
+@media (min-width: 641px) {
+  .sv-fan { flex-wrap: nowrap; gap: 2px; }
+  .sv-card { flex: 0 1 42px; min-width: 20px; }
+}
