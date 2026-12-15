@@ -211,6 +211,12 @@ for (const [id, moves, sec, best, want] of [['MM-F2', 5, 30, { moves: 6, sec: 60
   check(c.n === 4 && c.hands.flat().filter(BB.isJoker).length === 1 && c.hands.every((h) => BB.discardPairs(h).pairs.length === 0), 'BB-F3: ババは1枚で、各手札にペアなし');
   const r3 = BB.draw(c, 0);
   check(r3.paired && r3.state.finished.join() === '1' && r3.state.turn === 2, 'BB-F3: ♦9を引くとペア、たろうがあがり、次ははなこ');
+  // はなこがじろうから引いたあと、じろうがあなたの♠5を引くと、あなたがあがり、CPU2人が残る
+  for (let i = 0; i < 3; i++) {
+    const h = BB.draw(r3.state, i);
+    const j = h.state.turn === 3 ? BB.draw(h.state, BB.target(h.state, 3) === 0 ? 0 : -1) : null;
+    check(h.state.turn === 3 && j && j.state.finished.join() === '1,0' && !BB.isOver(j.state), 'BB-F3: はなこの引き方' + i + 'でも、あなたがあがりCPU2人が残る');
+  }
   // どんな引き方でも、必ず終局する(固定の配りが不正でないこと)
   let stuck = 0;
   for (let seed = 1; seed <= 200; seed++) {

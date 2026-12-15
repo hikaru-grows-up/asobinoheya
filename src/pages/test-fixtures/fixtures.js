@@ -278,7 +278,7 @@ FIXTURES.push(
   { id: 'RV-F5', game: 'reversi', url: '/games/reversi/', title: 'リバーシ:あなたが打ったあと、コンピューター(白)の番から始まる', build: reversiCpuTurn },
   { id: 'BB-F1', game: 'babanuki', url: '/games/babanuki/', title: 'ババ抜き(3人):たろうの♦3を引くとペアで、あなたとたろうがあがる(はなこの負け)', build: () => babanuki([[C('s', 3)], [C('d', 3)], [JK()]]) },
   { id: 'BB-F2', game: 'babanuki', url: '/games/babanuki/', title: 'ババ抜き(2人):相手の手札はババ1枚だけ。引くと、あなたの負けが決まる', build: () => babanuki([[C('s', 3), C('h', 9)], [JK()]]) },
-  { id: 'BB-F3', game: 'babanuki', url: '/games/babanuki/', title: 'ババ抜き(4人):終盤(あなた♠5♥9・たろう♦9・はなこ♣5・ババ・♠Q・じろう♥Q)。♦9を引くとペア', build: () => babanuki([[C('s', 5), C('h', 9)], [C('d', 9)], [C('c', 5), JK(), C('s', 12)], [C('h', 12)]]) },
+  { id: 'BB-F3', game: 'babanuki', url: '/games/babanuki/', title: 'ババ抜き(4人):終盤(あなた♠5♥9・たろう♦9・はなこ♠Q♠Kとババ・じろう♣5♥Q♥K)。♦9を引くとペア。そのあとあなたが引かれてあがり、CPU2人が残る', build: () => babanuki([[C('s', 5), C('h', 9)], [C('d', 9)], [C('s', 12), C('s', 13), JK()], [C('c', 5), C('h', 12), C('h', 13)]]) },
 );
 
 export const SC_TEST_CASES = SC_CASES;
