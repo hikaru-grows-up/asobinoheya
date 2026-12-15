@@ -153,5 +153,25 @@ check(E.speedOf('normal', 3) > E.speedOf('normal', 1), 'ステージが進むと
   check(E.bricksLeft(st) === 0, 'クリア時はブロックが0個');
 }
 
+// 試験用の開始状態
+{
+  const f = E.fromFixture('normal', { stage: 3, lives: 2, score: 500, bricks: [[5, 3, 1]], paddleX: 159, aim: 0 });
+  check(f && f.stage === 3 && f.lives === 2 && f.score === 500 && f.bricks.length === 1 && f.paddle.x === 159 && f.status === 'ready', '固定の開始状態ができる');
+  check(E.launch(f) && f.ball.vx === 0 && f.aim === undefined, '指定した角度(まっすぐ)で打ち出し、指定は1回で消える');
+  let t = 0;
+  while (f.status === 'playing' && t < 5) { E.step(f, 1 / 60); t += 1 / 60; }
+  check(f.status === 'won' && f.score === 500 + 10 + 200, `最後のブロックを壊すとクリア(${f.status}, ${f.score})`);
+  const g = E.fromFixture('normal', { stage: 1, lives: 3, bricks: [[5, 3, 1]], paddleX: 159, aim: 0 });
+  E.launch(g);
+  for (let i = 0; i < 300 && g.stage === 1; i++) E.step(g, 1 / 60);
+  check(g.stage === 2 && g.status === 'ready' && g.bricks.length === E.makeBricks(2).length, '最後の1個で、ステージ2へ進む');
+  const h = E.fromFixture('normal', { stage: 1, lives: 1, score: 500, paddleX: 30 });
+  h.bricks = [{ x: 0, y: 20, w: 40, h: 18, hp: 1, row: 0 }];
+  E.launch(h, 0.3); h.ball.x = 300;
+  for (let i = 0; i < 600 && h.status === 'playing'; i++) E.step(h, 1 / 60);
+  check(h.status === 'over' && h.score === 500, 'ライフ1で落とすとゲームオーバー(得点は保たれる)');
+  for (const bad of [null, {}, { stage: 0, lives: 1 }, { stage: 1, lives: 0 }, { stage: 1, lives: 1, bricks: [] }, { stage: 1, lives: 1, bricks: [[9, 0, 1]] }, { stage: 1, lives: 1, bricks: 'x' }, { stage: 1, lives: 1, score: -1 }])
+    check(E.fromFixture('normal', bad) === null, '正しくない開始状態は使わない: ' + JSON.stringify(bad));
+}
 if (failed) { console.error(`${failed} 件 NG`); process.exit(1); }
 console.log('ブロック崩しのテスト: すべて合格');

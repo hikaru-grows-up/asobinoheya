@@ -61,6 +61,28 @@ export function newGame(level = 'normal') {
   return st;
 }
 
+// 試験用の開始状態(固定盤面から)。f: { stage, lives, score, bricks:[[行,列,かたさ]...], paddleX, aim(打ち出す角度) }
+// 値が正しくなければ null(画面側は、ふつうに新しく始める)
+export function fromFixture(level, f) {
+  if (!f || typeof f !== 'object' || !LEVELS[level]) return null;
+  const okInt = (v, a, b) => Number.isInteger(v) && v >= a && v <= b;
+  if (!okInt(f.stage, 1, STAGES) || !okInt(f.lives, 1, 9) || !okInt(f.score ?? 0, 0, 9999999)) return null;
+  const st = newGame(level);
+  st.stage = f.stage;
+  st.lives = f.lives;
+  st.score = f.score ?? 0;
+  if (f.bricks !== undefined) {
+    if (!Array.isArray(f.bricks) || f.bricks.length === 0 || f.bricks.length > ROWS * COLS) return null;
+    if (!f.bricks.every((b) => Array.isArray(b) && okInt(b[0], 0, ROWS - 1) && okInt(b[1], 0, COLS - 1) && okInt(b[2], 1, 2))) return null;
+    st.bricks = f.bricks.map(([r, c, hp]) => ({ x: LEFT + c * (BRICK_W + GAP), y: TOP + r * (BRICK_H + GAP), w: BRICK_W, h: BRICK_H, hp, row: r }));
+  } else {
+    st.bricks = makeBricks(st.stage);
+  }
+  if (typeof f.paddleX === 'number' && Number.isFinite(f.paddleX)) setPaddle(st, f.paddleX);
+  if (typeof f.aim === 'number' && Number.isFinite(f.aim)) st.aim = f.aim;
+  return st;
+}
+
 export const clone = (st) => JSON.parse(JSON.stringify(st));
 
 function resetBall(st) {
@@ -79,8 +101,9 @@ export function setPaddle(st, x) {
 }
 
 // ボールを打ち出す。angle はたての向きから、ななめにずらす角度(ラジアン)
-export function launch(st, angle = (Math.random() * 40 - 20) * (Math.PI / 180)) {
+export function launch(st, angle = st.aim ?? (Math.random() * 40 - 20) * (Math.PI / 180)) {
   if (st.status !== 'ready') return false;
+  delete st.aim; // 試験用の「まっすぐ打つ」指定は、最初の1回だけ
   const sp = speedOf(st.level, st.stage);
   st.ball.vx = sp * Math.sin(angle);
   st.ball.vy = -sp * Math.cos(angle);

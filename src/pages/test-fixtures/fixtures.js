@@ -273,8 +273,10 @@ function sevens(hands, o = {}) {
 }
 
 // ---- ブロック崩し ----
-function breakout(best) {
-  return { [K('breakout')]: { level: 'normal', best: { easy: 0, normal: 0, hard: 0, ...best } } };
+function breakout(best, fixture, level = 'normal') {
+  const o = { level, best: { easy: 0, normal: 0, hard: 0, ...best } };
+  if (fixture) o.fixture = fixture; // 開いたとき1回だけ使われる開始状態
+  return { [K('breakout')]: o };
 }
 
 export const FIXTURES = [
@@ -334,6 +336,10 @@ FIXTURES.push(
   { id: 'SV-F3', game: 'sevens', url: '/games/sevens/', title: '七並べ(3人):あなたは出せるカードがなく、自動でパス(1回目)。そのあと、たろう・はなこが続く', build: () => sevens([[C('s', 5), C('c', 9)], [C('d', 8), C('h', 7)], [C('h', 8), C('c', 7)]], { table: [C('d', 7)] }) },
   { id: 'SV-F4', game: 'sevens', url: '/games/sevens/', title: '七並べ(3人):たろうの番。出せるカードがなく、3回パス済み。脱落して、手札(♠4♠5)が場に出る。ゲームは続く', build: () => sevens([[C('d', 8), C('c', 7)], [C('s', 5), C('s', 4)], [C('h', 7), C('h', 8)]], { table: [C('d', 7)], turn: 1, passes: [0, 3, 0] }) },
   { id: 'SV-F5', game: 'sevens', url: '/games/sevens/', title: '七並べ(3人):たろうの番。たろうの手札は♥8の1枚だけで、出せる。出すとたろうがあがり、あなたの負け', build: () => sevens([[C('s', 5), C('c', 9)], [C('h', 8)], [C('c', 7), C('c', 8)]], { table: [C('h', 7)], turn: 1 }) },
+  { id: 'SV-F6', game: 'sevens', url: '/games/sevens/', title: '七並べ(3人):あなたの番(場は空)。手札は♦7♥7(出せる)と♦6♠9♣2(出せない)', build: () => sevens([[C('d', 7), C('h', 7), C('d', 6), C('s', 9), C('c', 2)], [C('s', 7), C('s', 8)], [C('c', 7), C('h', 8), C('d', 8)]], { turn: 0 }) },
+  { id: 'BO-F2', game: 'breakout', url: '/games/breakout/', title: 'ブロック崩し:ステージ3の最後の1個(パドルの真上)。パドルは動かさず、そのまま打ち出すと全ステージクリア(ライフ2)', build: () => breakout({}, { stage: 3, lives: 2, score: 500, bricks: [[5, 3, 1]], paddleX: 159, aim: 0 }) },
+  { id: 'BO-F3', game: 'breakout', url: '/games/breakout/', title: 'ブロック崩し:ステージ1の最後の1個(パドルの真上)。パドルは動かさず、そのまま打ち出すと、ステージ2へ進む', build: () => breakout({}, { stage: 1, lives: 3, score: 200, bricks: [[5, 3, 1]], paddleX: 159, aim: 0 }) },
+  { id: 'BO-F4', game: 'breakout', url: '/games/breakout/', title: 'ブロック崩し:ライフ1・スコア500・「ふつう」のベスト100。ボールを落とすとゲームオーバー(ベスト更新)', build: () => breakout({ normal: 100 }, { stage: 1, lives: 1, score: 500 }) },
   { id: 'BO-F1', game: 'breakout', url: '/games/breakout/', title: 'ブロック崩し:「ふつう」のベストが1234点(ほかは0点)', build: () => breakout({ normal: 1234 }) },
 );
 

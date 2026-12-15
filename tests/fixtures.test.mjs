@@ -295,6 +295,34 @@ for (const [id, moves, sec, best, want] of [['MM-F2', 5, 30, { moves: 6, sec: 60
   }
 }
 
+// 七並べ(自分の番で、出せる札と出せない札がある)
+{
+  const a = val(F('SV-F6')).st;
+  check(a.turn === 0 && a.hands[0].length === 5 && Object.values(a.table).every((t) => t.every((v) => !v)), 'SV-F6: あなたの番で、場は空');
+  check(SV.playableCards(a, 0).map(SV.cardName).sort().join() === ['♦7', '♥7'].sort().join(), 'SV-F6: 出せるのは♦7と♥7だけ');
+  const r = SV.act(a, 0, { s: 'd', r: 7 });
+  check(r && SV.isPlayable(r.state, { s: 'd', r: 6 }) && SV.playableCards(r.state, 0).length === 0 === false, 'SV-F6: ♦7を出すと、♦6が出せる');
+  const all = a.hands.flat();
+  check(new Set(all.map(SV.cardName)).size === all.length, 'SV-F6: カードのだぶりがない');
+}
+// ブロック崩し(開始状態)
+{
+  const BO = await import('../src/pages/games/breakout/engine.js');
+  for (const [id, stage, lives] of [['BO-F2', 3, 2], ['BO-F3', 1, 3], ['BO-F4', 1, 1]]) {
+    const o = val(F(id));
+    const s = BO.fromFixture(o.level, o.fixture);
+    check(s && s.stage === stage && s.lives === lives, id + ': 開始状態を、ゲーム側が読める');
+  }
+  const w = BO.fromFixture('normal', val(F('BO-F2')).fixture);
+  BO.launch(w);
+  for (let i = 0; i < 400 && w.status === 'playing'; i++) BO.step(w, 1 / 60);
+  check(w.status === 'won', 'BO-F2: パドルを動かさず打ち出すと、全ステージクリア');
+  const x = BO.fromFixture('normal', val(F('BO-F3')).fixture);
+  BO.launch(x);
+  for (let i = 0; i < 400 && x.stage === 1; i++) BO.step(x, 1 / 60);
+  check(x.stage === 2, 'BO-F3: パドルを動かさず打ち出すと、ステージ2へ進む');
+  check(val(F('BO-F4')).best.normal === 100, 'BO-F4: ベストは100');
+}
 // ブロック崩し
 {
   const a = val(F('BO-F1'));

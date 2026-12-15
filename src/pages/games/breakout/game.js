@@ -10,6 +10,7 @@ let best = { easy: 0, normal: 0, hard: 0 };
 let st = E.newGame(level);
 let paused = false;
 let ended = false;
+let fixtureState = null; // 試験用の開始状態(1回だけ使い、保存データからは消す)
 let last = 0;
 const keys = { left: false, right: false };
 const KEY_SPEED = 420;
@@ -29,6 +30,10 @@ function load() {
     if (o && E.LEVELS[o.level]) {
       level = o.level;
       for (const k of Object.keys(best)) if (o.best && Number.isInteger(o.best[k]) && o.best[k] >= 0) best[k] = o.best[k];
+      if (o.fixture) {
+        fixtureState = o.fixture;
+        save(); // 開始状態は、1回使ったら消す(再読み込みでは残らない)
+      }
     }
   } catch {
     /* 読めなければ新しく始める */
@@ -205,7 +210,8 @@ if (window.ResizeObserver) new ResizeObserver(resize).observe(cv);
 window.addEventListener('resize', resize);
 
 load();
-st = E.newGame(level);
+st = (fixtureState && E.fromFixture(level, fixtureState)) || E.newGame(level);
+fixtureState = null;
 resize();
 ui();
 requestAnimationFrame(frame);
