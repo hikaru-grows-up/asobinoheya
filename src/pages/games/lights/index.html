@@ -1,0 +1,78 @@
+---
+title: あかり消しを無料でオンラインで遊ぶ
+description: 登録不要・無料で遊べるあかり消し(ライツアウト風)パズル。マスを押すと、上下左右のあかりも入れかわる。全部のあかりを消そう。3×3・4×4・5×5の3段階で、ヒントと1つ戻すつき。スマホでもパソコンでも遊べます。
+---
+    <link rel="stylesheet" href="/assets/css/cardgame.css">
+    <link rel="stylesheet" href="/games/lights/style.css">
+
+    <nav class="crumbs" aria-label="現在の場所"><a href="/">トップ</a><span>›</span><span>あかり消し</span></nav>
+    <h1 class="page-title">あかり消し</h1>
+    <p class="lead">マスを押すと、そのマスと、上下左右のとなりの、あかりが入れかわります。ぜんぶのあかりを消したらクリアの、頭をつかうパズル。ヒントと1つ戻すも使えます。登録なし・無料で、途中から続きも遊べます。</p>
+
+    <div class="gm-wrap" style="max-width: 520px">
+      <div class="gm-top">
+        <div class="gm-stats">
+          <div class="stat"><span class="k">手数</span><span class="v" id="st-moves">0</span></div>
+          <div class="stat"><span class="k">ついているあかり</span><span class="v" id="st-lit">0</span></div>
+          <div class="stat"><span class="k">ベスト</span><span class="v" id="st-best">―</span></div>
+        </div>
+        <div class="gm-seg" role="group" aria-label="むずかしさ">
+          <button type="button" data-level="easy">かんたん</button>
+          <button type="button" data-level="normal">ふつう</button>
+          <button type="button" data-level="hard">むずかしい</button>
+        </div>
+      </div>
+
+      <p class="lt-status" id="status" role="status" aria-live="polite"></p>
+      <div id="board" class="lt-board" tabindex="0" role="grid" aria-label="あかり消しの盤面。矢印キーで選んで、EnterかSpaceで押します"></div>
+
+      <div class="gm-actions">
+        <button type="button" id="btn-hint">ヒント</button>
+        <button type="button" id="btn-undo">1つ戻す</button>
+        <button type="button" id="btn-new">新しいゲーム</button>
+      </div>
+      <div class="gm-message" id="msg" hidden></div>
+    </div>
+
+    <noscript><p class="empty">このゲームを遊ぶには、JavaScriptを有効にしてください。</p></noscript>
+    <script type="module" src="/games/lights/game.js"></script>
+
+    <section class="howto">
+      <h2>あかり消しの遊び方</h2>
+      <p>黄色く光っているマスが「ついているあかり」です。<strong>ぜんぶのあかりを消せたらクリア</strong>です。</p>
+
+      <h3>ルール</h3>
+      <ul>
+        <li>マスを押すと、<strong>押したマスと、その上下左右のマス</strong>の、あかりが入れかわります(ついていれば消え、消えていればつきます)。</li>
+        <li>角のマスは3マス、辺のマスは4マス、まんなかのマスは5マスが、入れかわります。</li>
+        <li>押した回数が「手数」です。むずかしさごとに、いちばん少ない手数が、ベストとして残ります。</li>
+        <li>どの盤面も、必ず、ぜんぶ消せるように作られています。</li>
+      </ul>
+
+      <h3>操作のしかた</h3>
+      <ul>
+        <li>押したいマスを、タップ(クリック)します。</li>
+        <li><strong>ヒント</strong>を押すと、次に押すとよいマスに、水色の枠が出ます。そのマスを押していくと、ぜんぶ消せます。</li>
+        <li><strong>1つ戻す</strong>で、1手ずつ前に戻れます。同じマスをもう一度押しても、元に戻ります。</li>
+        <li>パソコンでは、盤面を選んだあと、矢印キーで場所を動かし、EnterキーかSpaceキーで押せます。</li>
+        <li>むずかしさを変えると、新しいゲームが始まります。</li>
+      </ul>
+
+      <h3>むずかしさ</h3>
+      <ul>
+        <li><strong>かんたん:</strong>3×3マス</li>
+        <li><strong>ふつう:</strong>4×4マス</li>
+        <li><strong>むずかしい:</strong>5×5マス</li>
+      </ul>
+
+      <h3>コツ</h3>
+      <ul>
+        <li>同じマスを2回押すと、元に戻ってしまいます。<strong>どのマスを押すか(押す・押さないだけ)</strong>が大事で、押す順番は関係ありません。</li>
+        <li>1行目から順に、上の行のあかりを下の行で消していく方法があります。いちばん下の行まで進んだら、残ったあかりの形から、1行目で押すマスを考え直します。</li>
+        <li>行き詰まったら、ヒントを使うか、1つ戻して、考え直してみましょう。</li>
+      </ul>
+
+      <h3>よくある質問</h3>
+      <p><strong>途中でやめたら、どうなりますか?</strong><br>ご利用のブラウザの中に、進み具合が自動で保存されます。同じ端末とブラウザで開けば、続きから遊べます。</p>
+      <p><strong>ヒントを使うと、ベストに残りませんか?</strong><br>いいえ、ヒントを使っても、ベストの記録は残ります。</p>
+    </section>

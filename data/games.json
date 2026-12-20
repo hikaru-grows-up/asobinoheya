@@ -193,5 +193,44 @@
     ],
     "published": true,
     "color": "#f9dcd5"
+  },
+  {
+    "id": "mines",
+    "name": "地雷さがし",
+    "url": "/games/mines/",
+    "description": "数字を手がかりに、地雷をよけてマスを開く推理ゲーム。3段階のむずかしさ。最初の1手は必ず安全です。",
+    "emoji": "💣",
+    "tags": [
+      "推理パズル",
+      "3段階"
+    ],
+    "published": true,
+    "color": "#e6e0d4"
+  },
+  {
+    "id": "hanoi",
+    "name": "ハノイの塔",
+    "url": "/games/hanoi/",
+    "description": "円盤を左の棒から右の棒へ、ルールを守って移すパズル。3〜6枚から選べて、1つ戻すも使えます。",
+    "emoji": "🗼",
+    "tags": [
+      "パズル",
+      "3〜6枚"
+    ],
+    "published": true,
+    "color": "#e1ecd6"
+  },
+  {
+    "id": "lights",
+    "name": "あかり消し",
+    "url": "/games/lights/",
+    "description": "マスを押すと上下左右のあかりも入れかわる。ぜんぶ消したらクリア。ヒントと1つ戻すも使えます。",
+    "emoji": "💡",
+    "tags": [
+      "パズル",
+      "ヒントつき"
+    ],
+    "published": true,
+    "color": "#fbefc4"
   }
 ]

@@ -1,0 +1,77 @@
+---
+title: 地雷さがしを無料でオンラインで遊ぶ
+description: 登録不要・無料で遊べる地雷さがし(マインスイーパー風)。数字を手がかりに、地雷をさけてマスを開こう。かんたん・ふつう・むずかしいの3段階、最初の1手は必ず安全。スマホでもパソコンでも遊べます。
+---
+    <link rel="stylesheet" href="/assets/css/cardgame.css">
+    <link rel="stylesheet" href="/games/mines/style.css">
+
+    <nav class="crumbs" aria-label="現在の場所"><a href="/">トップ</a><span>›</span><span>地雷さがし</span></nav>
+    <h1 class="page-title">地雷さがし</h1>
+    <p class="lead">数字を手がかりに、地雷をよけながら、盤面のマスをぜんぶ開く推理ゲーム。最初の1手は必ず安全です。登録なし・無料で、途中から続きも遊べます。</p>
+
+    <div class="gm-wrap" style="max-width: 520px">
+      <div class="gm-top">
+        <div class="gm-stats">
+          <div class="stat"><span class="k">のこりの地雷</span><span class="v" id="st-left">20</span></div>
+          <div class="stat"><span class="k">時間</span><span class="v" id="st-time">0:00</span></div>
+          <div class="stat"><span class="k">ベスト</span><span class="v" id="st-best">―</span></div>
+        </div>
+        <div class="gm-seg" role="group" aria-label="むずかしさ">
+          <button type="button" data-level="easy">かんたん</button>
+          <button type="button" data-level="normal">ふつう</button>
+          <button type="button" data-level="hard">むずかしい</button>
+        </div>
+      </div>
+
+      <p class="mn-status" id="status" role="status" aria-live="polite"></p>
+      <div id="board" class="mn-board" tabindex="0" role="grid" aria-label="地雷さがしの盤面。矢印キーで選んで、EnterかSpaceで開き、Fキーで旗を立てます"></div>
+
+      <div class="gm-actions">
+        <button type="button" id="btn-flag" aria-pressed="false">旗モード:オフ</button>
+        <button type="button" id="btn-new">新しいゲーム</button>
+      </div>
+      <div class="gm-message" id="msg" hidden></div>
+    </div>
+
+    <noscript><p class="empty">このゲームを遊ぶには、JavaScriptを有効にしてください。</p></noscript>
+    <script type="module" src="/games/mines/game.js"></script>
+
+    <section class="howto">
+      <h2>地雷さがしの遊び方</h2>
+      <p>四角いマスのどこかに、地雷がかくれています。<strong>地雷のないマスをぜんぶ開けたらクリア</strong>です。地雷のマスを開いてしまうと、ゲームオーバーです。</p>
+
+      <h3>数字のみかた</h3>
+      <ul>
+        <li>開いたマスの数字は、<strong>そのマスのまわり8マスにある地雷の数</strong>です。「1」なら、まわりに地雷が1つあります。</li>
+        <li>何も書かれていないマス(0)は、まわりに地雷がありません。開くと、まわりのマスも、つながって開きます。</li>
+        <li>最初に開く1マス(と、そのまわり)には、地雷はありません。</li>
+      </ul>
+
+      <h3>操作のしかた</h3>
+      <ul>
+        <li><strong>開く:</strong>マスをタップ(クリック)します。</li>
+        <li><strong>旗を立てる:</strong>パソコンでは、マスを右クリックします(キーボードなら、マスを選んで F キー)。スマホでは、「旗モード」をオンにして、マスをタップします。もう一度タップすると、旗がはずれます。</li>
+        <li><strong>まとめて開く:</strong>開いた数字の、まわりの旗の数が数字と同じになったら、その数字をタップ(クリック)すると、まわりの残りのマスが、まとめて開きます。旗がまちがっていると、地雷を開いてしまうので、ご注意ください。</li>
+        <li>旗は、地雷の数まで立てられます。「のこりの地雷」の数字が、旗を立てるごとに減ります。</li>
+        <li>パソコンでは、盤面を選んだあと、矢印キーで場所を動かし、EnterキーかSpaceキーで開けます。</li>
+      </ul>
+
+      <h3>むずかしさ</h3>
+      <ul>
+        <li><strong>かんたん:</strong>9×9マス・地雷10個</li>
+        <li><strong>ふつう:</strong>11×11マス・地雷20個</li>
+        <li><strong>むずかしい:</strong>13×13マス・地雷35個</li>
+        <li>むずかしさを変えると、新しいゲームが始まります。クリアの時間は、むずかしさごとに、いちばん早いものがベストとして残ります。</li>
+      </ul>
+
+      <h3>コツ</h3>
+      <ul>
+        <li>数字の「1」のまわりに、閉じたマスが1つしか残っていなければ、そこが地雷です。旗を立てておきましょう。</li>
+        <li>数字と同じ数の旗が、まわりに立ったら、残りのマスは安全です。まとめて開くと速く進みます。</li>
+        <li>わからないときは、無理に開かず、別の場所から進めましょう。</li>
+      </ul>
+
+      <h3>よくある質問</h3>
+      <p><strong>途中でやめたら、どうなりますか?</strong><br>ご利用のブラウザの中に、進み具合が自動で保存されます。同じ端末とブラウザで開けば、続きから遊べます。</p>
+      <p><strong>運だけで決まるゲームですか?</strong><br>最初の1手は運ですが、そのあとは、数字を手がかりに考えれば、ほとんどのマスが推理で決められます。ただし、まれに、どうしても推理できず、運で開く場面もあります。</p>
+    </section>

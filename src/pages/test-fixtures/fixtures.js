@@ -17,6 +17,9 @@ import * as RV from '../games/reversi/engine.js';
 import * as BB from '../games/babanuki/engine.js';
 import * as GK from '../games/gomoku/engine.js';
 import * as SV from '../games/sevens/engine.js';
+import * as MN from '../games/mines/engine.js';
+import * as HN from '../games/hanoi/engine.js';
+import * as LT from '../games/lights/engine.js';
 
 const K = (g) => 'asobinoheya.' + g + '.v1';
 const card = (s, r, up = true) => ({ s, r, up });
@@ -341,6 +344,68 @@ FIXTURES.push(
   { id: 'BO-F3', game: 'breakout', url: '/games/breakout/', title: 'ブロック崩し:ステージ1の最後の1個(パドルの真上)。パドルは動かさず、そのまま打ち出すと、ステージ2へ進む', build: () => breakout({}, { stage: 1, lives: 3, score: 200, bricks: [[5, 3, 1]], paddleX: 159, aim: 0 }) },
   { id: 'BO-F4', game: 'breakout', url: '/games/breakout/', title: 'ブロック崩し:ライフ1・スコア500・「ふつう」のベスト100。ボールを落とすとゲームオーバー(ベスト更新)', build: () => breakout({ normal: 100 }, { stage: 1, lives: 1, score: 500 }) },
   { id: 'BO-F1', game: 'breakout', url: '/games/breakout/', title: 'ブロック崩し:「ふつう」のベストが1234点(ほかは0点)', build: () => breakout({ normal: 1234 }) },
+);
+
+// ---- 地雷さがし ----
+// 9×9(かんたん)。地雷は10個。'*' が地雷。
+export const MN_LAYOUT = [
+  '*........',
+  '.......*.',
+  '....*....',
+  '.*.......',
+  '......*..',
+  '....*....',
+  '.*.......',
+  '......*..',
+  '...*....*',
+];
+function mines(o = {}) {
+  const s = MN.newGame('easy');
+  s.mine = MN_LAYOUT.join('').split('').map((ch) => (ch === '*' ? 1 : 0));
+  s.status = 'playing';
+  s.seconds = o.seconds ?? 0;
+  if (o.reveal) o.reveal.forEach((i) => MN.reveal(s, i));
+  if (o.allBut !== undefined) for (let i = 0; i < s.mine.length; i++) if (!s.mine[i] && i !== o.allBut) s.open[i] = 1;
+  return { [K('mines')]: { level: 'easy', game: s, best: { easy: o.best ?? 0, normal: 0, hard: 0 } } };
+}
+
+// ---- ハノイの塔 ----
+// 最短の手順のうち、最初の k 手まで進めた状態(履歴つき)
+function hanoi(n, k) {
+  const s = HN.newGame(n);
+  HN.solve(n).slice(0, k).forEach(([a, b]) => HN.move(s, a, b));
+  return { [K('hanoi')]: { n, pegs: s.pegs, moves: s.moves, history: s.history, best: { 3: 0, 4: 0, 5: 0, 6: 0 } } };
+}
+// 3枚。いちばん小さい円盤を、真ん中へ動かして戻す(2手)。そのあと最短の最初の6手。あと1手(次でクリア=合計9手)
+function hanoiDetour(best) {
+  const s = HN.newGame(3);
+  for (const [a, b] of [[0, 1], [1, 0]]) HN.move(s, a, b);
+  HN.solve(3).slice(0, 6).forEach(([a, b]) => HN.move(s, a, b));
+  return { [K('hanoi')]: { n: 3, pegs: s.pegs, moves: s.moves, history: s.history, best: { 3: best, 4: 0, 5: 0, 6: 0 } } };
+}
+function hanoiRules() {
+  return { [K('hanoi')]: { n: 3, pegs: [[3], [2], [1]], moves: 0, history: [], best: { 3: 0, 4: 0, 5: 0, 6: 0 } } };
+}
+
+// ---- あかり消し ----
+function lights(level, cells, o = {}) {
+  const size = LT.LEVELS[level].size;
+  return { [K('lights')]: { level, size, cells, history: o.history ?? [], best: { easy: 0, normal: 0, hard: 0, ...(o.best || {}) } } };
+}
+const ltOne = (level, i) => LT.press(new Array(LT.LEVELS[level].size ** 2).fill(0), LT.LEVELS[level].size, i);
+
+FIXTURES.push(
+  { id: 'MN-F1', game: 'mines', url: '/games/mines/', title: '地雷さがし(かんたん):安全なマスが、あと1つだけ(9行1列)。開くとクリア。ベスト記録はまだない', build: () => mines({ allBut: 72, seconds: 65 }) },
+  { id: 'MN-F2', game: 'mines', url: '/games/mines/', title: '地雷さがし(かんたん):1行1列が地雷。開くと負け(開いたマスはまだない)', build: () => mines({ seconds: 10 }) },
+  { id: 'MN-F3', game: 'mines', url: '/games/mines/', title: '地雷さがし(かんたん):1行4列を開いた直後(つながって開いた状態)。1行1列が地雷', build: () => mines({ reveal: [3], seconds: 5 }) },
+  { id: 'MN-F4', game: 'mines', url: '/games/mines/', title: '地雷さがし(かんたん):安全なマスがあと1つ(9行1列)。ベストは30秒(今回は65秒でクリアするので、更新されない)', build: () => mines({ allBut: 72, seconds: 65, best: 30 }) },
+  { id: 'HN-F1', game: 'hanoi', url: '/games/hanoi/', title: 'ハノイの塔(3枚):あと1手(いちばん小さい円盤を、左の棒から右の棒へ)。最短の7手でクリア。ベスト記録はまだない', build: () => hanoi(3, 6) },
+  { id: 'HN-F2', game: 'hanoi', url: '/games/hanoi/', title: 'ハノイの塔(3枚):あと1手。ここまで8手、ベストは7手(今回は9手でクリアするので、更新されない)', build: () => hanoiDetour(7) },
+  { id: 'HN-F3', game: 'hanoi', url: '/games/hanoi/', title: 'ハノイの塔(3枚):ルール確認(左=3・真ん中=2・右=1。1は、どこへでも動かせる。2は1の上に置けない。3は動かせない)', build: hanoiRules },
+  { id: 'HN-F4', game: 'hanoi', url: '/games/hanoi/', title: 'ハノイの塔(4枚):あと1手。最短の15手でクリア。ベスト記録はまだない', build: () => hanoi(4, 14) },
+  { id: 'LT-F1', game: 'lights', url: '/games/lights/', title: 'あかり消し(むずかしい5×5):まんなか(3行3列)を押すと、全部消える(あかりは十字の5つ)', build: () => lights('hard', ltOne('hard', 12)) },
+  { id: 'LT-F2', game: 'lights', url: '/games/lights/', title: 'あかり消し(かんたん3×3):全部のあかりがついている(押すと入れかわるマスの確認用。角3・辺4・中5)', build: () => lights('easy', new Array(9).fill(1)) },
+  { id: 'LT-F3', game: 'lights', url: '/games/lights/', title: 'あかり消し(かんたん3×3):まんなかを押すと、全部消える。ここまで5手、ベストは3手(今回は6手でクリアするので、更新されない)', build: () => lights('easy', ltOne('easy', 4), { history: [0, 1, 2, 3, 5], best: { easy: 3 } }) },
 );
 
 export const SC_TEST_CASES = SC_CASES;

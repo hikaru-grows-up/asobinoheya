@@ -1,5 +1,5 @@
 // 試験用の固定盤面が、狙いどおりの状態になっているか調べる。実行: node tests/fixtures.test.mjs
-import { FIXTURES, SC_TEST_CASES } from '../src/pages/test-fixtures/fixtures.js';
+import { FIXTURES, SC_TEST_CASES, MN_LAYOUT } from '../src/pages/test-fixtures/fixtures.js';
 import * as SO from '../src/pages/games/solitaire/engine.js';
 import * as SP from '../src/pages/games/spider/engine.js';
 import * as SH from '../src/pages/games/shanghai/engine.js';
@@ -12,6 +12,9 @@ import * as RV from '../src/pages/games/reversi/engine.js';
 import * as BB from '../src/pages/games/babanuki/engine.js';
 import * as GK from '../src/pages/games/gomoku/engine.js';
 import * as SV from '../src/pages/games/sevens/engine.js';
+import * as MN from '../src/pages/games/mines/engine.js';
+import * as HN from '../src/pages/games/hanoi/engine.js';
+import * as LT from '../src/pages/games/lights/engine.js';
 
 let failed = 0;
 const check = (c, m) => { if (!c) { failed++; console.error('NG: ' + m); } };
@@ -327,6 +330,57 @@ for (const [id, moves, sec, best, want] of [['MM-F2', 5, 30, { moves: 6, sec: 60
 {
   const a = val(F('BO-F1'));
   check(a.level === 'normal' && a.best.normal === 1234 && a.best.easy === 0 && a.best.hard === 0, 'BO-F1: 「ふつう」のベストが1234点');
+}
+
+// 地雷さがし
+{
+  const at = (r, c) => r * 9 + c;
+  check(MN_LAYOUT.join('').split('*').length - 1 === 10 && MN_LAYOUT.every((r) => r.length === 9) && MN_LAYOUT.length === 9, 'MN: 配置は9×9で地雷10個');
+  for (const id of ['MN-F1', 'MN-F2', 'MN-F3', 'MN-F4']) check(MN.valid(val(F(id)).game), id + ': 保存データとして正しい');
+  const a = val(F('MN-F1')).game;
+  const left = a.mine.map((m, i) => (!m && !a.open[i] ? i : -1)).filter((i) => i >= 0);
+  check(left.length === 1 && left[0] === at(8, 0) && a.status === 'playing' && a.seconds === 65, 'MN-F1: 安全なマスは9行1列だけが残る(65秒)');
+  MN.reveal(a, at(8, 0));
+  check(a.status === 'won', 'MN-F1: 9行1列を開くとクリア');
+  check(val(F('MN-F1')).best.easy === 0 && val(F('MN-F4')).best.easy === 30, 'MN-F1/F4: ベストは0と30秒');
+  const b = val(F('MN-F2')).game;
+  check(b.status === 'playing' && b.open.every((v) => !v) && b.mine[0] === 1, 'MN-F2: 開いたマスなし・1行1列が地雷');
+  MN.reveal(b, 0);
+  check(b.status === 'lost', 'MN-F2: 1行1列を開くと負け');
+  const c = val(F('MN-F3')).game;
+  check(c.open[3] === 1 && c.open[0] === 0 && c.open[1] === 1 && MN.number(c, 1) === 1 && c.open.reduce((x, y) => x + y, 0) > 5, 'MN-F3: 1行4列から、つながって開いている(1行2列は数字1・1行1列は閉じている)');
+  MN.toggleFlag(c, 0);
+  check(MN.chord(c, 1) && c.status === 'playing', 'MN-F3: 1行1列に旗を立てて、1行2列(数字1)を押すと、まとめて開く');
+}
+// ハノイの塔
+{
+  for (const id of ['HN-F1', 'HN-F2', 'HN-F3', 'HN-F4']) check(HN.valid(val(F(id))), id + ': 保存データとして正しい');
+  const a = val(F('HN-F1'));
+  check(a.n === 3 && a.moves === 6 && !HN.isWon(a) && a.best[3] === 0, 'HN-F1: 3枚・6手済み・ベストなし');
+  const s = { n: a.n, pegs: a.pegs.map((p) => p.slice()), moves: a.moves, history: a.history };
+  check(JSON.stringify(s.pegs) === '[[1],[],[3,2]]', 'HN-F1: 小さい円盤は左の棒、のこりは右の棒');
+  check(HN.move(s, 0, 2) && HN.isWon(s) && s.moves === 7, 'HN-F1: 小さい円盤を左から右へ動かすと、7手でクリア');
+  const b = val(F('HN-F2'));
+  check(b.moves === 8 && b.best[3] === 7 && b.history.length === 8, 'HN-F2: 8手済み・ベスト7手');
+  const t = { n: 3, pegs: b.pegs.map((p) => p.slice()), moves: b.moves, history: b.history };
+  check(JSON.stringify(t.pegs) === '[[1],[],[3,2]]' && HN.move(t, 0, 2) && HN.isWon(t) && t.moves === 9, 'HN-F2: 次の1手で、9手でクリア');
+  const r = val(F('HN-F3'));
+  check(!HN.canMove(r.pegs, 0, 1) && !HN.canMove(r.pegs, 1, 2) && HN.canMove(r.pegs, 2, 0) && HN.canMove(r.pegs, 2, 1), 'HN-F3: 3も2も動かせない。1はどこへでも動かせる');
+  const d = val(F('HN-F4'));
+  check(d.n === 4 && d.moves === 14 && JSON.stringify(d.pegs) === '[[],[1],[4,3,2]]', 'HN-F4: 4枚・14手済み・あと1手');
+}
+// あかり消し
+{
+  for (const id of ['LT-F1', 'LT-F2', 'LT-F3']) check(LT.valid(val(F(id))), id + ': 保存データとして正しい');
+  const a = val(F('LT-F1'));
+  check(a.level === 'hard' && LT.litCount(a.cells) === 5 && [7, 11, 12, 13, 17].every((i) => a.cells[i] === 1), 'LT-F1: 5×5で、十字の5つだけついている');
+  check(LT.isSolved(LT.press(a.cells, 5, 12)), 'LT-F1: 3行3列を押すと、全部消える');
+  const sol = LT.solve(a.cells, 5);
+  check(sol && sol.length >= 1, 'LT-F1: ヒントが出せる');
+  const b = val(F('LT-F2'));
+  check(b.level === 'easy' && b.cells.every((v) => v === 1) && LT.solve(b.cells, 3) !== null, 'LT-F2: 3×3で全部ついている(解ける)');
+  const c = val(F('LT-F3'));
+  check(c.history.length === 5 && c.best.easy === 3 && LT.litCount(c.cells) === 5 && LT.isSolved(LT.press(c.cells, 3, 4)), 'LT-F3: 5手済み・ベスト3手・中を押すと全部消える');
 }
 
 console.log(failed ? `失敗 ${failed}` : '試験用の固定盤面: すべて合格');

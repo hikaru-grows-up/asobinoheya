@@ -1,0 +1,75 @@
+---
+title: ハノイの塔を無料でオンラインで遊ぶ
+description: 登録不要・無料で遊べるハノイの塔。円盤を左の棒から右の棒へ、ルールを守って移そう。3〜6枚から選べて、1つ戻すもできます。スマホでもパソコンでも遊べます。
+---
+    <link rel="stylesheet" href="/assets/css/cardgame.css">
+    <link rel="stylesheet" href="/games/hanoi/style.css">
+
+    <nav class="crumbs" aria-label="現在の場所"><a href="/">トップ</a><span>›</span><span>ハノイの塔</span></nav>
+    <h1 class="page-title">ハノイの塔</h1>
+    <p class="lead">大きさのちがう円盤を、左の棒から右の棒へ、すべて移すパズル。大きい円盤は、小さい円盤の上に置けません。円盤は3〜6枚から選べます。登録なし・無料で、途中から続きも遊べます。</p>
+
+    <div class="gm-wrap" style="max-width: 560px">
+      <div class="gm-top">
+        <div class="gm-stats">
+          <div class="stat"><span class="k">手数</span><span class="v" id="st-moves">0</span></div>
+          <div class="stat"><span class="k">最短</span><span class="v" id="st-min">15</span></div>
+          <div class="stat"><span class="k">ベスト</span><span class="v" id="st-best">―</span></div>
+        </div>
+        <div class="gm-seg" role="group" aria-label="円盤の数">
+          <button type="button" data-level="3">3枚</button>
+          <button type="button" data-level="4">4枚</button>
+          <button type="button" data-level="5">5枚</button>
+          <button type="button" data-level="6">6枚</button>
+        </div>
+      </div>
+
+      <p class="hn-status" id="status" role="status" aria-live="polite"></p>
+      <div class="hn-board">
+        <button type="button" class="hn-peg" data-peg="0"><span class="hn-disks"></span><span class="hn-name">左(1)</span></button>
+        <button type="button" class="hn-peg" data-peg="1"><span class="hn-disks"></span><span class="hn-name">真ん中(2)</span></button>
+        <button type="button" class="hn-peg" data-peg="2"><span class="hn-disks"></span><span class="hn-name">右(3)</span></button>
+      </div>
+
+      <div class="gm-actions">
+        <button type="button" id="btn-undo">1つ戻す</button>
+        <button type="button" id="btn-new">新しいゲーム</button>
+      </div>
+      <div class="gm-message" id="msg" hidden></div>
+    </div>
+
+    <noscript><p class="empty">このゲームを遊ぶには、JavaScriptを有効にしてください。</p></noscript>
+    <script type="module" src="/games/hanoi/game.js"></script>
+
+    <section class="howto">
+      <h2>ハノイの塔の遊び方</h2>
+      <p>3本の棒のうち、最初は<strong>左の棒に、すべての円盤が大きい順に重なって</strong>います。これを、<strong>右の棒に、同じ順で移せたらクリア</strong>です。</p>
+
+      <h3>ルール</h3>
+      <ul>
+        <li>1回に動かせるのは、<strong>棒のいちばん上の円盤1枚だけ</strong>です。</li>
+        <li><strong>大きい円盤は、小さい円盤の上に置けません。</strong>空の棒や、より大きい円盤の上になら置けます。</li>
+        <li>真ん中の棒は、円盤を一時的に置いておくために使います。</li>
+        <li>動かした回数が「手数」です。円盤がn枚のとき、いちばん少ない手数(最短)は、(2のn乗)−1 手です。3枚で7手、4枚で15手、5枚で31手、6枚で63手です。</li>
+      </ul>
+
+      <h3>操作のしかた</h3>
+      <ul>
+        <li>動かしたい円盤がある棒をタップ(クリック)すると、いちばん上の円盤が持ち上がります。次に、動かす先の棒をタップします。</li>
+        <li>持ち上げたあとで、同じ棒をもう一度タップすると、持ち上げをやめられます。</li>
+        <li>パソコンでは、数字キーの 1・2・3 で、左・真ん中・右の棒を選べます。Tab キーで棒に移動して、EnterキーかSpaceキーでも選べます。</li>
+        <li><strong>1つ戻す</strong>で、1手ずつ前に戻れます。</li>
+        <li>円盤の数を変えると、新しいゲームが始まります。手数は、円盤の数ごとに、いちばん少ないものがベストとして残ります。</li>
+      </ul>
+
+      <h3>コツ</h3>
+      <ul>
+        <li>まず、<strong>3枚</strong>で練習しましょう。いちばん小さい円盤は、毎回1つ置きに動かすことになります。</li>
+        <li>大きい円盤を動かすには、その上の円盤をすべて、別の棒に避けておく必要があります。「n−1枚を真ん中へ、いちばん大きい1枚を右へ、n−1枚を右へ」と考えると、枚数が増えても同じ作り方で解けます。</li>
+        <li>枚数が奇数のときは、いちばん小さい円盤を「左→右→真ん中→左…」の順に、偶数のときは「左→真ん中→右→左…」の順に動かし、そのあいだに、小さい円盤以外で動かせる1手を指すと、最短で解けます。</li>
+      </ul>
+
+      <h3>よくある質問</h3>
+      <p><strong>途中でやめたら、どうなりますか?</strong><br>ご利用のブラウザの中に、進み具合が自動で保存されます。同じ端末とブラウザで開けば、続きから遊べます。</p>
+      <p><strong>最短の手数でないとクリアになりませんか?</strong><br>いいえ。何手かかっても、右の棒にすべて移せば、クリアです。少ない手数で、ベストの更新を目指してみましょう。</p>
+    </section>
